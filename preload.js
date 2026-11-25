@@ -14,5 +14,15 @@ contextBridge.exposeInMainWorld('acsNative', {
     envToken: () => ipcRenderer.invoke('acs:delete-env-token'),
     showItem: (filePath) => ipcRenderer.invoke('acs:delete-show-item', filePath),
     baseUrl: (environment) => ipcRenderer.invoke('acs:delete-base-url', environment)
+  },
+  testUser: {
+    identities: () => ipcRenderer.invoke('acs:test-user-identities'),
+    identity: (id) => ipcRenderer.invoke('acs:test-user-identity', id),
+    createVerify: (payload) => ipcRenderer.invoke('acs:test-user-create-verify', payload),
+    onLog: (handler) => {
+      const listener = (_event, entry) => handler(entry);
+      ipcRenderer.on('acs:test-user-log', listener);
+      return () => ipcRenderer.removeListener('acs:test-user-log', listener);
+    }
   }
 });

@@ -23,6 +23,7 @@
     "files": [
       "**/*",
       "!dist/**",
+      "!tools/**",
       "!node_modules/.cache/**",
       "!figma-design*.tsx",
       "!figma-design.css"

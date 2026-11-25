@@ -1,0 +1,373 @@
+{
+  "capturedAt": "2026-11-18T19:23:42.921Z",
+  "source": "https://array.com/developers/embedded-demos",
+  "method": "window.changeTo + Code tab",
+  "components": [
+    {
+      "key": "accountEnroll",
+      "tagName": "array-account-enroll",
+      "script": "array-account-enroll",
+      "attrs": {
+        "showQuickView": "true"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-account-enroll.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-account-enroll\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nshowQuickView=\"true\"\n></array-account-enroll>\n</body>\n</html>"
+    },
+    {
+      "key": "authenticationKBA",
+      "tagName": "array-authentication-kba",
+      "script": "array-authentication-kba",
+      "attrs": {
+        "showResultPages": "true",
+        "userId": "1rRBvKI3tCPIEg09hGP0CRAIDB1"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-authentication-kba.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-authentication-kba\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nuserId=\"1rRBvKI3tCPIEg09hGP0CRAIDB1\"\nshowResultPages=\"true\"\n></array-authentication-kba>\n</body>\n</html>"
+    },
+    {
+      "key": "authenticationKba",
+      "tagName": "array-authentication-kba",
+      "script": "array-authentication-kba",
+      "attrs": {
+        "showResultPages": "true",
+        "userId": "1rRBvKI3tCPIEg09hGP0CRAIDB1"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-authentication-kba.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-authentication-kba\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nuserId=\"1rRBvKI3tCPIEg09hGP0CRAIDB1\"\nshowResultPages=\"true\"\n></array-authentication-kba>\n</body>\n</html>"
+    },
+    {
+      "key": "login",
+      "tagName": "array-account-login",
+      "script": "array-account-login",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-account-login.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-account-login\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-account-login>\n</body>\n</html>"
+    },
+    {
+      "key": "accountLogin",
+      "tagName": "array-account-login",
+      "script": "array-account-login",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-account-login.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-account-login\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-account-login>\n</body>\n</html>"
+    },
+    {
+      "key": "creditOverview",
+      "tagName": "array-credit-overview",
+      "script": "array-credit-overview",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-overview.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-overview\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-overview>\n</body>\n</html>"
+    },
+    {
+      "key": "creditReport",
+      "tagName": "array-credit-report",
+      "script": "array-credit-report",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-report.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-report\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"A0D0B621-7175-4C98-9797-E0DCF4E8CA2F\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-report>\n</body>\n</html>"
+    },
+    {
+      "key": "creditReport1b",
+      "tagName": "array-credit-report",
+      "script": "array-credit-report",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-report.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-report\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"A0D0B621-7175-4C98-9797-E0DCF4E8CA2F\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-report>\n</body>\n</html>"
+    },
+    {
+      "key": "creditReport3b",
+      "tagName": "array-credit-report",
+      "script": "array-credit-report",
+      "attrs": {
+        "defaultBureau": "all"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-report.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-report\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\ndefaultBureau=\"all\"\n></array-credit-report>\n</body>\n</html>"
+    },
+    {
+      "key": "creditReportCondensed1b",
+      "tagName": "array-credit-report",
+      "script": "array-credit-report",
+      "attrs": {
+        "condensed": "true"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-report.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-report\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\ncondensed=\"true\"\n></array-credit-report>\n</body>\n</html>"
+    },
+    {
+      "key": "creditScoreDetails",
+      "tagName": "array-credit-score-details",
+      "script": "array-credit-score-details",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-score-details.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-score-details\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"78451F2B-D10C-4A84-8D17-34676BDCE8F9\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-score-details>\n</body>\n</html>"
+    },
+    {
+      "key": "creditLock",
+      "tagName": "array-credit-score-details",
+      "script": "array-credit-score-details",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-score-details.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-score-details\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"78451F2B-D10C-4A84-8D17-34676BDCE8F9\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-score-details>\n</body>\n</html>"
+    },
+    {
+      "key": "mcmCreditProtection",
+      "tagName": "array-credit-protection",
+      "script": "array-credit-protection",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-protection.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-protection\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-protection>\n</body>\n</html>"
+    },
+    {
+      "key": "creditProtection",
+      "tagName": "array-credit-protection",
+      "script": "array-credit-protection",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-protection.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-protection\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-protection>\n</body>\n</html>"
+    },
+    {
+      "key": "debtAnalysis",
+      "tagName": "array-credit-debt-analysis",
+      "script": "array-credit-debt-analysis",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-debt-analysis.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-debt-analysis\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-debt-analysis>\n</body>\n</html>"
+    },
+    {
+      "key": "scoreInsights",
+      "tagName": "array-credit-score-insights",
+      "script": "array-credit-score-insights",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-score-insights.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-score-insights\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-score-insights>\n</body>\n</html>"
+    },
+    {
+      "key": "scoreSimulator",
+      "tagName": "array-credit-score-simulator",
+      "script": "array-credit-score-simulator",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-score-simulator.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-score-simulator\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-score-simulator>\n</body>\n</html>"
+    },
+    {
+      "key": "scoreCoach",
+      "tagName": "array-credit-score-coach",
+      "script": "array-credit-score-coach",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-score-coach.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-score-coach\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"FF95CAEC-30C6-442B-83ED-B2C56DD8B489\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-score-coach>\n</body>\n</html>"
+    },
+    {
+      "key": "creditScore1b",
+      "tagName": "array-credit-score",
+      "script": "array-credit-score",
+      "attrs": {
+        "bureau": "tui",
+        "scoreTracker": "true"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-score.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-score\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nbureau=\"tui\"\nscoreTracker=\"true\"\n></array-credit-score>\n</body>\n</html>"
+    },
+    {
+      "key": "creditScore3b",
+      "tagName": "array-credit-score",
+      "script": "array-credit-score",
+      "attrs": {
+        "bureau": "all",
+        "scoreTracker": "true"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-score.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-score\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nbureau=\"all\"\nscoreTracker=\"true\"\n></array-credit-score>\n</body>\n</html>"
+    },
+    {
+      "key": "creditAlerts",
+      "tagName": "array-credit-alerts",
+      "script": "array-credit-alerts",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-credit-alerts.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-credit-alerts\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"31B6FCB6-D137-4F69-871C-CDA3385EA5FB\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-credit-alerts>\n</body>\n</html>"
+    },
+    {
+      "key": "ads",
+      "tagName": "array-ads-offers",
+      "script": "array-ads-offers",
+      "attrs": {
+        "bureau": "efx",
+        "configKey": "OffersEngine",
+        "forceColorScheme": "light",
+        "placementId": "ads-demo"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-ads-offers.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-ads-offers\nappKey=\"C06994CB-FF4B-4999-88D3-7B9E27331591\"\nuserToken=\"4D2505ED-22FB-4A03-8452-D78C239B465C\"\napiUrl=\"https://sandbox.array.io/api\"\nsandbox=\"true\"\nbureau=\"efx\"\nplacementId=\"ads-demo\"\nconfigKey=\"OffersEngine\"\nforceColorScheme=\"light\"\n></array-ads-offers>\n</body>\n</html>"
+    },
+    {
+      "key": "identityProtect",
+      "tagName": "array-identity-protect",
+      "script": "array-identity-protect",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-identity-protect.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-identity-protect\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-identity-protect>\n</body>\n</html>"
+    },
+    {
+      "key": "identityProtectV2",
+      "tagName": "array-identity-protect-v2",
+      "script": "array-identity-protect-v2",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-identity-protect-v2.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-identity-protect-v2\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-identity-protect-v2>\n</body>\n</html>"
+    },
+    {
+      "key": "identityProtectPlus",
+      "tagName": "array-identity-protect",
+      "script": "array-identity-protect",
+      "attrs": {
+        "autoEnrollmentCode": "disabled"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-identity-protect.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-identity-protect\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"57F4F530-0D64-463B-B997-B9A8309CACA6\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nautoEnrollmentCode=\"disabled\"\n></array-identity-protect>\n</body>\n</html>"
+    },
+    {
+      "key": "neighborhoodWatch",
+      "tagName": "array-neighborhood-watch",
+      "script": "array-neighborhood-watch",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-neighborhood-watch.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-neighborhood-watch\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-neighborhood-watch>\n</body>\n</html>"
+    },
+    {
+      "key": "breachScan",
+      "tagName": "array-breach-scan",
+      "script": "array-breach-scan",
+      "attrs": {
+        "brandName": "Array",
+        "emailAddress": "test@example.com",
+        "privacyPolicyHref": "https://array.com/legal#privacy",
+        "termsOfUseHref": "https://array.com/legal#productdemo-tc"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-breach-scan.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-breach-scan\nappKey=\"A0ADD6AD-8182-4D66-8F13-78AA2B716899\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\ntermsOfUseHref=\"https://array.com/legal#productdemo-tc\"\nprivacyPolicyHref=\"https://array.com/legal#privacy\"\nbrandName=\"Array\"\nemailAddress=\"test@example.com\"\n></array-breach-scan>\n</body>\n</html>"
+    },
+    {
+      "key": "personalInfoProtectionScan",
+      "tagName": "array-pip-marketing",
+      "script": "array-pip-marketing",
+      "attrs": {
+        "brandName": "Array",
+        "privacyPolicyHref": "https://array.com/legal#privacy",
+        "showEmailInput": "true",
+        "termsOfUseHref": "https://array.com/legal#productdemo-tc"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-pip-marketing.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-pip-marketing\nappKey=\"A0ADD6AD-8182-4D66-8F13-78AA2B716899\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\ntermsOfUseHref=\"https://array.com/legal#productdemo-tc\"\nprivacyPolicyHref=\"https://array.com/legal#privacy\"\nbrandName=\"Array\"\nshowEmailInput=\"true\"\n></array-pip-marketing>\n</body>\n</html>"
+    },
+    {
+      "key": "personalInfoProtectionPhoneScan",
+      "tagName": "array-pip-data-exposure",
+      "script": "array-pip-data-exposure",
+      "attrs": {
+        "privacyPolicyHref": "https://array.com/legal#privacy",
+        "prohibitedUseHref": "https://array.com/legal#productdemo-tc",
+        "termsOfUseHref": "https://array.com/legal#productdemo-tc"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-pip-data-exposure.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-pip-data-exposure\nappKey=\"a0366e87-d5f6-43df-a3dc-a0987b57fcc7\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\ntermsOfUseHref=\"https://array.com/legal#productdemo-tc\"\nprivacyPolicyHref=\"https://array.com/legal#privacy\"\nprohibitedUseHref=\"https://array.com/legal#productdemo-tc\"\n></array-pip-data-exposure>\n</body>\n</html>"
+    },
+    {
+      "key": "personalInfoProtectionScanResults",
+      "tagName": "array-pip-scan",
+      "script": "array-pip-scan",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-pip-scan.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-pip-scan\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-pip-scan>\n</body>\n</html>"
+    },
+    {
+      "key": "personalInfoProtectionDashboard",
+      "tagName": "array-pip-dashboard",
+      "script": "array-pip-dashboard",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-pip-dashboard.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-pip-dashboard\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-pip-dashboard>\n</body>\n</html>"
+    },
+    {
+      "key": "rentReporting",
+      "tagName": "array-rent-reporting",
+      "script": "array-rent-reporting",
+      "attrs": {
+        "demo": "true"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-rent-reporting.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-rent-reporting\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\ndemo=\"true\"\n></array-rent-reporting>\n</body>\n</html>"
+    },
+    {
+      "key": "subscriptionManager",
+      "tagName": "array-subscription-manager",
+      "script": "array-subscription-manager",
+      "attrs": {
+        "mode": "premium",
+        "provider": "plaid"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-subscription-manager.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-subscription-manager\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"57F4F530-0D64-463B-B997-B9A8309CACA6\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nprovider=\"plaid\"\nmode=\"premium\"\n></array-subscription-manager>\n</body>\n</html>"
+    },
+    {
+      "key": "studentLoanNavigator",
+      "tagName": "array-student-loan-navigator",
+      "script": "array-student-loan-navigator",
+      "attrs": {
+        "autolaunch": "true"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-student-loan-navigator.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-student-loan-navigator\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"DFD90F1A-BB8F-4310-B921-8EC7A4BF7649\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\nautolaunch=\"true\"\n></array-student-loan-navigator>\n</body>\n</html>"
+    },
+    {
+      "key": "studentLoanAid",
+      "tagName": "array-student-loan-aid",
+      "script": "array-student-loan-aid",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-student-loan-aid.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-student-loan-aid\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"DFD90F1A-BB8F-4310-B921-8EC7A4BF7649\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-student-loan-aid>\n</body>\n</html>"
+    },
+    {
+      "key": "debtNavigator",
+      "tagName": "array-debt-navigator",
+      "script": "array-debt-navigator",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-debt-navigator.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-debt-navigator\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-debt-navigator>\n</body>\n</html>"
+    },
+    {
+      "key": "arrayPlusBasicMini",
+      "tagName": "array-dynamic-controller-mini",
+      "script": "array-dynamic-controller-mini",
+      "attrs": {
+        "configKey": "DMCConfig2",
+        "forceColorScheme": "light"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-dynamic-controller-mini.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-dynamic-controller-mini\nappKey=\"BF7DF48F-131D-4C2F-8035-4CD6ACD41C96\"\nuserToken=\"655CADC2-F82A-424F-B1C9-33141DC3275C\"\napiUrl=\"https://sandbox.array.io/api\"\nsandbox=\"true\"\nconfigKey=\"DMCConfig2\"\nforceColorScheme=\"light\"\n></array-dynamic-controller-mini>\n</body>\n</html>"
+    },
+    {
+      "key": "arrayPlusBasic",
+      "tagName": "array-dynamic-controller",
+      "script": "array-dynamic-controller",
+      "attrs": {
+        "configKey": "DMCConfig2",
+        "forceColorScheme": "light"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-dynamic-controller.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-dynamic-controller\nappKey=\"BF7DF48F-131D-4C2F-8035-4CD6ACD41C96\"\nuserToken=\"655CADC2-F82A-424F-B1C9-33141DC3275C\"\napiUrl=\"https://sandbox.array.io/api\"\nsandbox=\"true\"\nconfigKey=\"DMCConfig2\"\nforceColorScheme=\"light\"\n></array-dynamic-controller>\n</body>\n</html>"
+    },
+    {
+      "key": "arrayPlusUpgradedMini",
+      "tagName": "array-dynamic-controller-mini",
+      "script": "array-dynamic-controller-mini",
+      "attrs": {
+        "configKey": "DMCConfig",
+        "forceColorScheme": "light"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-dynamic-controller-mini.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-dynamic-controller-mini\nappKey=\"BF7DF48F-131D-4C2F-8035-4CD6ACD41C96\"\nuserToken=\"D1432B24-3098-4FF8-9860-64C9AA65F50D\"\napiUrl=\"https://sandbox.array.io/api\"\nsandbox=\"true\"\nconfigKey=\"DMCConfig\"\nforceColorScheme=\"light\"\n></array-dynamic-controller-mini>\n</body>\n</html>"
+    },
+    {
+      "key": "arrayPlusUpgraded",
+      "tagName": "array-dynamic-controller",
+      "script": "array-dynamic-controller",
+      "attrs": {
+        "configKey": "DMCConfig",
+        "forceColorScheme": "light"
+      },
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-dynamic-controller.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-dynamic-controller\nappKey=\"BF7DF48F-131D-4C2F-8035-4CD6ACD41C96\"\nuserToken=\"D1432B24-3098-4FF8-9860-64C9AA65F50D\"\napiUrl=\"https://sandbox.array.io/api\"\nsandbox=\"true\"\nconfigKey=\"DMCConfig\"\nforceColorScheme=\"light\"\n></array-dynamic-controller>\n</body>\n</html>"
+    },
+    {
+      "key": "financialLinks",
+      "tagName": "array-financial-links",
+      "script": "array-financial-links",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-financial-links.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-financial-links\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"57F4F530-0D64-463B-B997-B9A8309CACA6\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-financial-links>\n</body>\n</html>"
+    },
+    {
+      "key": "myHomeValue",
+      "tagName": "array-my-home-value",
+      "script": "array-my-home-value",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-my-home-value.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-my-home-value\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-my-home-value>\n</body>\n</html>"
+    },
+    {
+      "key": "myHomeValueMini",
+      "tagName": "array-my-home-value-mini",
+      "script": "array-my-home-value-mini",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-my-home-value-mini.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-my-home-value-mini\nappKey=\"3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\nuserToken=\"AD45C4BF-5C0A-40B3-8A53-ED29D091FA11\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-my-home-value-mini>\n</body>\n</html>"
+    },
+    {
+      "key": "myMoneyPlan",
+      "tagName": "array-my-money-plan",
+      "script": "array-my-money-plan",
+      "attrs": {},
+      "code": "<html>\n<head>\n<script\nsrc=\"https://embed.array.io/cms/array-my-money-plan.js?appKey=3F03D20E-5311-43D8-8A76-E4B5D77793BD\"\n></script>\n</head>\n<body>\n<array-my-money-plan\nappKey=\"60CDFC3B-188E-41B8-A475-D495CC4645F2\"\nuserToken=\"C1AB1DE2-4988-439A-8E89-FD30A69BB571\"\napiUrl=\"https://sandbox.array.io\"\nsandbox=\"true\"\n></array-my-money-plan>\n</body>\n</html>"
+    }
+  ]
+}

@@ -29,7 +29,7 @@
           <span class="pill-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11.5 12.5 20 4l2 2-2 2-2-1-3 3 1 2"/></svg></span>
           <span id="titleMeta">No active session</span>
         </button>
-        <button type="button" class="ghost icon-btn" id="clearCacheBtn" title="Clear HTTP cache"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
+        <button type="button" class="ghost icon-btn" id="clearCacheBtn" title="Clear embed cache &amp; reload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
         <button type="button" class="ghost icon-btn" id="themeToggleBtn" title="Switch theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z"/></svg></button>
         <div class="avatar" title="Array Studio" aria-hidden="true">AS</div>
       </div>
@@ -45,6 +45,10 @@
           <button type="button" data-activity="delete" title="Bulk delete">
             <span class="act-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></span>
             <span class="act-label">Delete</span>
+          </button>
+          <button type="button" data-activity="test-user" title="Create test user">
+            <span class="act-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+            <span class="act-label">Test user</span>
           </button>
           <div class="activity-spacer"></div>
           <button type="button" class="rail-settings" id="railSettingsBtn" title="Session settings">
@@ -94,6 +98,9 @@
         <section class="preview-pane">
           <div class="preview-toolbar">
             <div class="left">
+              <button type="button" class="ghost icon-btn explorer-expand-btn" id="explorerExpandBtn" title="Show components" aria-label="Show components">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+              </button>
               <div class="preview-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8"/></svg></div>
               <div class="left-copy">
                 <strong id="previewTitle">Identity Protect</strong>
@@ -180,10 +187,11 @@
               </div>
               <div class="field">
                 <label for="extraAttrs">Extra attributes JSON</label>
-                <textarea id="extraAttrs" rows="4" placeholder='{"condensed":"true"}'></textarea>
+                <textarea id="extraAttrs" rows="4" placeholder='{"autoEnrollmentCode":"disabled"}'></textarea>
+                <div class="delete-base-url" style="margin-top:6px">Defaults match array.com/developers/embedded-demos. Identity Protect Plus sets autoEnrollmentCode=disabled; override extras here. Use Production when matching a live HTML embed.</div>
               </div>
               <div style="display:grid;gap:6px;margin-top:8px">
-                <button type="button" id="clearCacheBtn2">Clear runtime cache</button>
+                <button type="button" id="clearCacheBtn2">Clear embed cache &amp; reload</button>
                 <button type="button" id="resetLocalDataBtn">Reset all local data…</button>
               </div>
             </details>
@@ -269,6 +277,10 @@
                 <button type="button" class="primary" id="deleteRunBtn">Start dry run</button>
                 <button type="button" id="deleteStopBtn" disabled>Stop</button>
               </div>
+              <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <button type="button" class="ghost" id="deleteClearFieldsBtn">Clear fields</button>
+                <button type="button" class="ghost" id="deleteClearCacheBtn">Clear cache</button>
+              </div>
               <div style="margin-top:8px">
                 <button type="button" class="ghost" id="deleteRevealResultsBtn" style="width:100%" disabled>Show results file</button>
               </div>
@@ -291,6 +303,70 @@
             </section>
           </div>
         </div>
+
+        <div class="test-user-host" id="testUserHost" aria-label="Create sandbox test user">
+          <div class="delete-layout">
+            <aside class="delete-side">
+              <div class="delete-side-head">
+                <div class="delete-side-ico test-user-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div>
+                <div>
+                  <div class="delete-kicker">Sandbox utility</div>
+                  <h2>Test user</h2>
+                </div>
+              </div>
+              <p class="lede">Create a sandbox identity, auto-verify (OTP / KBA / SMFA), and copy the resulting user token into Session setup.</p>
+              <div class="warn-banner" style="color:#0c5c54;border-color:#b6e1db;background:#f2fbf9">Sandbox only. Create user uses app key + PII only. Server token is sent only on authenticate — not stored.</div>
+
+              <div class="field">
+                <label for="testUserAppKey">App key</label>
+                <input id="testUserAppKey" autocomplete="off" placeholder="UUID app key" />
+              </div>
+              <div class="field">
+                <label for="testUserServerToken">Server token <span style="opacity:.65;font-weight:400">(verify only)</span></label>
+                <input id="testUserServerToken" type="password" autocomplete="off" placeholder="x-array-server-token for /authenticate" />
+              </div>
+              <div class="field">
+                <label for="testUserIdentity">Sandbox identity</label>
+                <select id="testUserIdentity"></select>
+                <div class="delete-base-url" id="testUserIdentityMeta">—</div>
+              </div>
+              <div class="field">
+                <label>Bureaus</label>
+                <div class="provider-checks" id="testUserProviders">
+                  <label class="check"><input type="checkbox" value="efx" /> Equifax</label>
+                  <label class="check"><input type="checkbox" value="exp" /> Experian</label>
+                  <label class="check"><input type="checkbox" value="tui" /> TransUnion</label>
+                </div>
+                <div class="delete-base-url">Defaults to every bureau listed for the identity. Uncheck to narrow.</div>
+              </div>
+
+              <div class="delete-actions" style="grid-template-columns:1fr">
+                <button type="button" class="primary" id="testUserRunBtn">Create &amp; verify</button>
+              </div>
+              <div style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px">
+                <button type="button" class="ghost" id="testUserClearFieldsBtn">Clear fields</button>
+                <button type="button" class="ghost" id="testUserClearCacheBtn">Clear cache</button>
+              </div>
+              <div style="margin-top:8px;display:grid;gap:6px">
+                <button type="button" class="ghost" id="testUserApplyTokenBtn" disabled>Paste token into session</button>
+                <button type="button" class="ghost" id="testUserCopyTokenBtn" disabled>Copy user token</button>
+              </div>
+            </aside>
+
+            <section class="delete-main">
+              <div class="delete-main-head">
+                <div class="delete-kicker">Result</div>
+                <h2>Verification log</h2>
+                <p class="lede">Fully automated create → initiate → continue until a userToken is returned.</p>
+              </div>
+              <div class="delete-stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+                <div class="delete-stat"><div class="k">User ID</div><div class="v mono" id="testUserIdOut" style="font-size:13px;word-break:break-all">—</div></div>
+                <div class="delete-stat"><div class="k">User token</div><div class="v mono" id="testUserTokenOut" style="font-size:13px;word-break:break-all">—</div></div>
+              </div>
+              <div class="delete-log" id="testUserLog"><span class="info">Pick an identity, paste server token, then Create &amp; verify.</span></div>
+            </section>
+          </div>
+        </div>
       </div>
 
       <div class="delete-modal-backdrop" id="deleteConfirmModal" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
@@ -308,60 +384,47 @@
         </div>
       </div>
 
+      <div class="devtools-resizer" id="devtoolsResizer" role="separator" aria-orientation="horizontal" aria-label="Resize logs panel" title="Drag to resize logs"></div>
       <section class="devtools" id="devtools">
-        <div class="devtools-tabs">
-          <button type="button" class="tab active" data-tab="http" title="Issues">
-            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5"/><path d="M12 17.5h.01"/></svg></span>
+        <div class="devtools-tabs" role="tablist" aria-label="Logs">
+          <button type="button" class="tab active" role="tab" data-tab="issues" title="Issues">
+            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5"/><path d="M12 16.5h.01"/></svg></span>
             <span>Issues</span>
             <span class="tab-count" id="issuesCount" data-empty="true"></span>
           </button>
-          <button type="button" class="tab" data-tab="console" title="Console">
+          <button type="button" class="tab" role="tab" data-tab="console" title="Console">
             <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 2.5 2L7 14"/><path d="M12 14h5"/></svg></span>
             <span>Console</span>
-          </button>
-          <button type="button" class="tab" data-tab="network" title="Network">
-            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v3.5M12 11H5.5v5.5M12 11h6.5v5.5"/></svg></span>
-            <span>Network</span>
-            <span class="tab-count" id="networkCount" data-empty="true"></span>
-          </button>
-          <button type="button" class="tab" data-tab="events" title="Events">
-            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 10-13h-7l1-7z"/></svg></span>
-            <span>Events</span>
-          </button>
-          <button type="button" class="tab" data-tab="lifecycle" title="Lifecycle">
-            <span class="tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l2.5-6 3.5 12 2.5-7H21"/></svg></span>
-            <span>Lifecycle</span>
-          </button>
-          <button type="button" class="tab" data-tab="timing" title="Timing" style="display:none">
-            <span>Timing</span>
+            <span class="tab-count err" id="consoleCount" data-empty="true"></span>
           </button>
           <div class="spacer"></div>
           <div class="devtools-actions">
-            <button type="button" class="ghost" id="clearHttpBtn">Clear</button>
+            <button type="button" class="ghost ref-toggle" id="statusRefBtn" aria-pressed="false" aria-controls="issueRefDrawer" title="Browse documented status codes for this component">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h6M9 12h6"/></svg>
+              <span>Status codes</span>
+            </button>
+            <button type="button" class="ghost" id="clearLogsBtn">Clear</button>
             <button type="button" class="ghost" id="toggleDevtoolsBtn">Collapse</button>
           </div>
         </div>
         <div class="devtools-body">
-          <div class="tab-panel http-layout active" data-tab-panel="http">
-            <div class="http-list" id="httpList">
-              <div class="issue-cards">
-                <div class="issue-card ok">
-                  <div class="issue-title">Ready</div>
-                  <div class="issue-body">Load a session to start inspecting component traffic.</div>
-                </div>
-                <div class="issue-card warn">
-                  <div class="issue-title">Session data unavailable</div>
-                  <div class="issue-body"><button type="button" class="linkish" id="issuesOpenSessionBtn">Set up session</button> to populate live data.</div>
-                </div>
+          <div class="tab-panel issues-pane active" data-tab-panel="issues" id="issuesPane" role="tabpanel"></div>
+          <div class="tab-panel console-pane" data-tab-panel="console" id="consolePane" role="tabpanel"><div class="empty">No console output yet.</div></div>
+          <aside class="issue-ref-drawer" id="issueRefDrawer" aria-label="Status code reference" hidden>
+            <header class="issue-ref-head">
+              <div>
+                <div class="issue-ref-heading">Status codes</div>
+                <div class="issue-ref-sub" id="issueRefSub"></div>
               </div>
+              <button type="button" class="ghost" id="issueRefCloseBtn" aria-label="Close status codes" title="Close (Esc)">&times;</button>
+            </header>
+            <div class="issue-ref-search">
+              <input type="search" id="issueRefSearch" placeholder="Search by code, endpoint or wording…" aria-label="Search status codes" autocomplete="off" spellcheck="false">
+              <span class="issue-ref-count" id="issueRefCount"></span>
             </div>
-            <div class="http-detail" id="httpDetail"><div class="empty">Select a request.</div></div>
-          </div>
-          <div class="tab-panel console-pane" data-tab-panel="console" id="consolePane"><div class="empty">Relevant logs only.</div></div>
-          <div class="tab-panel network-pane" data-tab-panel="network" id="networkPane"><div class="empty">Network summary.</div></div>
-          <div class="tab-panel events-pane" data-tab-panel="events" id="eventsPane"><div class="empty">Session and component events.</div></div>
-          <div class="tab-panel lifecycle-pane" data-tab-panel="lifecycle" id="lifecyclePane"><div class="empty">Lifecycle markers will appear here.</div></div>
-          <div class="tab-panel timing-pane" data-tab-panel="timing" id="timingPane"><div class="empty">Timing appears after loads and requests.</div></div>
+            <div class="issue-ref-chips" id="issueRefChips" role="group" aria-label="Filter by status code" hidden></div>
+            <div class="issue-ref-body" id="issueRefBody"></div>
+          </aside>
         </div>
       </section>
     </div>
@@ -379,18 +442,93 @@
     </footer>
   </div>
 
+<script src="api-issues.js"></script>
 <script>
 const ENVIRONMENTS = {
   sandbox: { apiUrl: 'https://sandbox.array.io', sandbox: 'true', label: 'Sandbox' },
   production: { apiUrl: 'https://array.io', sandbox: 'false', label: 'Production' }
 };
 
+/* Tag names + default attrs captured from https://array.com/developers/embedded-demos (Code tab). */
 const SPECIAL_COMPONENTS = {
-  creditReport1b: { baseName: 'array-credit-report', attrs: { bureau: '1b', condensed: 'false' } },
-  creditReport3b: { baseName: 'array-credit-report', attrs: { bureau: '3b', condensed: 'false' } },
-  creditReportCondensed1b: { baseName: 'array-credit-report', attrs: { bureau: '1b', condensed: 'true' } },
-  creditScore1b: { baseName: 'array-credit-score', attrs: { bureau: '1b' } },
-  creditScore3b: { baseName: 'array-credit-score', attrs: { bureau: '3b' } }
+  accountEnroll: { baseName: 'array-account-enroll', attrs: { showQuickView: 'true' } },
+  authenticationKBA: { baseName: 'array-authentication-kba', attrs: { showResultPages: 'true' } },
+  login: { baseName: 'array-account-login' },
+  creditOverview: { baseName: 'array-credit-overview' },
+  creditReport1b: { baseName: 'array-credit-report' },
+  creditReport3b: { baseName: 'array-credit-report', attrs: { defaultBureau: 'all' } },
+  creditReportCondensed1b: { baseName: 'array-credit-report', attrs: { condensed: 'true' } },
+  creditScoreDetails: { baseName: 'array-credit-score-details' },
+  mcmCreditProtection: { baseName: 'array-credit-protection' },
+  debtAnalysis: { baseName: 'array-credit-debt-analysis' },
+  scoreInsights: { baseName: 'array-credit-score-insights' },
+  scoreSimulator: { baseName: 'array-credit-score-simulator' },
+  scoreCoach: { baseName: 'array-credit-score-coach' },
+  creditScore1b: { baseName: 'array-credit-score', attrs: { bureau: 'tui', scoreTracker: 'true' } },
+  creditScore3b: { baseName: 'array-credit-score', attrs: { bureau: 'all', scoreTracker: 'true' } },
+  creditAlerts: { baseName: 'array-credit-alerts' },
+  ads: {
+    baseName: 'array-ads-offers',
+    attrs: { bureau: 'efx', configKey: 'OffersEngine', forceColorScheme: 'light', placementId: 'ads-demo' }
+  },
+  // Demos: base IP has no autoEnrollmentCode; Plus disables enrollment to show alerts UI.
+  identityProtect: { baseName: 'array-identity-protect' },
+  identityProtectV2: { baseName: 'array-identity-protect-v2' },
+  identityProtectPlus: { baseName: 'array-identity-protect', attrs: { autoEnrollmentCode: 'disabled' } },
+  neighborhoodWatch: { baseName: 'array-neighborhood-watch' },
+  breachScan: {
+    baseName: 'array-breach-scan',
+    attrs: {
+      brandName: 'Array',
+      emailAddress: 'test@example.com',
+      privacyPolicyHref: 'https://array.com/legal#privacy',
+      termsOfUseHref: 'https://array.com/legal#productdemo-tc'
+    }
+  },
+  personalInfoProtectionScan: {
+    baseName: 'array-pip-marketing',
+    attrs: {
+      brandName: 'Array',
+      showEmailInput: 'true',
+      privacyPolicyHref: 'https://array.com/legal#privacy',
+      termsOfUseHref: 'https://array.com/legal#productdemo-tc'
+    }
+  },
+  personalInfoProtectionPhoneScan: {
+    baseName: 'array-pip-data-exposure',
+    attrs: {
+      privacyPolicyHref: 'https://array.com/legal#privacy',
+      prohibitedUseHref: 'https://array.com/legal#productdemo-tc',
+      termsOfUseHref: 'https://array.com/legal#productdemo-tc'
+    }
+  },
+  personalInfoProtectionScanResults: { baseName: 'array-pip-scan' },
+  personalInfoProtectionDashboard: { baseName: 'array-pip-dashboard' },
+  rentReporting: { baseName: 'array-rent-reporting', attrs: { demo: 'true' } },
+  subscriptionManager: { baseName: 'array-subscription-manager', attrs: { mode: 'premium', provider: 'plaid' } },
+  studentLoanNavigator: { baseName: 'array-student-loan-navigator', attrs: { autolaunch: 'true' } },
+  studentLoanAid: { baseName: 'array-student-loan-aid' },
+  debtNavigator: { baseName: 'array-debt-navigator' },
+  arrayPlusBasicMini: {
+    baseName: 'array-dynamic-controller-mini',
+    attrs: { configKey: 'DMCConfig2', forceColorScheme: 'light' }
+  },
+  arrayPlusBasic: {
+    baseName: 'array-dynamic-controller',
+    attrs: { configKey: 'DMCConfig2', forceColorScheme: 'light' }
+  },
+  arrayPlusUpgradedMini: {
+    baseName: 'array-dynamic-controller-mini',
+    attrs: { configKey: 'DMCConfig', forceColorScheme: 'light' }
+  },
+  arrayPlusUpgraded: {
+    baseName: 'array-dynamic-controller',
+    attrs: { configKey: 'DMCConfig', forceColorScheme: 'light' }
+  },
+  financialLinks: { baseName: 'array-financial-links' },
+  myHomeValue: { baseName: 'array-my-home-value' },
+  myHomeValueMini: { baseName: 'array-my-home-value-mini' },
+  myMoneyPlan: { baseName: 'array-my-money-plan' }
 };
 
 const COMPONENT_GROUPS = [
@@ -403,36 +541,38 @@ const COMPONENT_GROUPS = [
     { key: 'creditOverview', label: 'Credit Overview' },
     { key: 'creditReport1b', label: 'Credit Report v1 1B' },
     { key: 'creditReport3b', label: 'Credit Report v1 3B' },
+    { key: 'creditReportCondensed1b', label: 'Credit Report v2 1B' },
     { key: 'creditScoreDetails', label: 'Credit Score Details' },
     { key: 'mcmCreditProtection', label: 'Credit Protection' },
     { key: 'debtAnalysis', label: 'Debt Analysis' },
-    { key: 'scoreInsights', label: 'Score Insights' },
-    { key: 'scoreSimulator', label: 'Score Simulator' },
-    { key: 'scoreCoach', label: 'Score Coach' },
-    { key: 'creditReportCondensed1b', label: 'Credit Report v2 1B' },
+    { key: 'scoreInsights', label: 'Credit Score Insights' },
+    { key: 'scoreSimulator', label: 'Credit Score Simulator' },
+    { key: 'scoreCoach', label: 'Credit Score Coach' },
     { key: 'creditScore1b', label: 'Score Tracker 1B' },
     { key: 'creditScore3b', label: 'Score Tracker 3B' },
     { key: 'creditAlerts', label: 'Credit Alerts' }
   ]},
+  { id: 'offers', label: 'Offers', items: [
+    { key: 'ads', label: 'Ad Component' }
+  ]},
   { id: 'identity', label: 'Identity', items: [
     { key: 'identityProtect', label: 'Identity Protect' },
-    { key: 'neighborhoodWatch', label: 'Identity Monitoring' },
-    { key: 'breachScan', label: 'Dark Web Scan' },
-    { key: 'identityProtectPlus', label: 'Identity Protect Plus' }
+    { key: 'identityProtectV2', label: 'Identity Protect v2' },
+    { key: 'identityProtectPlus', label: 'Identity Protect Plus' },
+    { key: 'neighborhoodWatch', label: 'Neighborhood Watch' },
+    { key: 'breachScan', label: 'Breach Scan' }
   ]},
   { id: 'privacy', label: 'Privacy', items: [
-    { key: 'subscriptionManager', label: 'Subscription Manager' },
     { key: 'personalInfoProtectionScan', label: 'PIP Data Broker Scan' },
+    { key: 'personalInfoProtectionPhoneScan', label: 'PIP Phone Scan' },
     { key: 'personalInfoProtectionScanResults', label: 'PIP Scan Results' },
-    { key: 'personalInfoProtectionDashboard', label: 'PIP Dashboard' }
+    { key: 'personalInfoProtectionDashboard', label: 'PIP Dashboard' },
+    { key: 'subscriptionManager', label: 'Subscription Manager' }
   ]},
   { id: 'buildcredit', label: 'BuildCredit', items: [
-    { key: 'creditBuilder', label: 'BuildCredit Enroll' },
-    { key: 'creditBuilderDashboard', label: 'BuildCredit Dashboard' },
-    { key: 'rentReporting', label: 'BuildCredit Rent' }
+    { key: 'rentReporting', label: 'BuildCredit Rent Enroll' }
   ]},
   { id: 'more', label: 'More', items: [
-    { key: 'ads', label: 'Ad Component' },
     { key: 'studentLoanNavigator', label: 'Student Loan Enroll' },
     { key: 'studentLoanAid', label: 'Student Loan Dashboard' },
     { key: 'debtNavigator', label: 'Debt Navigator' },
@@ -442,7 +582,8 @@ const COMPONENT_GROUPS = [
     { key: 'arrayPlusUpgraded', label: 'Array+ Upgraded' },
     { key: 'financialLinks', label: 'Financial Links' },
     { key: 'myHomeValue', label: 'My Home Value' },
-    { key: 'myHomeValueMini', label: 'My Home Value Mini' }
+    { key: 'myHomeValueMini', label: 'My Home Value Mini' },
+    { key: 'myMoneyPlan', label: 'My Money Plan' }
   ]}
 ];
 
@@ -465,11 +606,7 @@ let lastExpiryWarning = null;
 let currentComponentEl = null;
 let activeLoadId = 0;
 let httpRequests = [];
-let selectedRequestId = null;
 let consoleEntries = [];
-let eventEntries = [];
-let lifecycleEntries = [];
-let timingEntries = [];
 let health = {
   base: 'idle', component: 'idle', defined: 'idle', rendered: 'idle', api: 'idle', session: 'idle'
 };
@@ -501,10 +638,13 @@ function closeSessionDrawer() {
 }
 function updateBreadcrumb() {
   const deleting = $('appRoot')?.classList.contains('mode-delete');
+  const testing = $('appRoot')?.classList.contains('mode-test-user');
   const crumb = $('titleCrumb');
   if (!crumb) return;
   if (deleting) {
     crumb.innerHTML = '<span class="crumb-root">Utilities</span><span class="crumb-sep">›</span><span class="crumb-current">Bulk delete</span>';
+  } else if (testing) {
+    crumb.innerHTML = '<span class="crumb-root">Utilities</span><span class="crumb-sep">›</span><span class="crumb-current">Test user</span>';
   } else {
     const label = findComponentLabel(selectedComponentKey);
     crumb.innerHTML = `<span class="crumb-root">Components</span><span class="crumb-sep">›</span><span class="crumb-current">${escapeHtml(label)}</span>`;
@@ -573,44 +713,128 @@ function labelForHealth(state) {
   return ({ idle: 'Idle', ok: 'OK', warn: 'Warn', err: 'Fail' })[state] || state;
 }
 
-function logConsole(message, level = 'ok', tag = 'app') {
-  consoleEntries.push({ time: new Date(), level, tag, message: String(message) });
-  renderConsole();
+/* ── Console tab ─────────────────────────────────────────────────────────────
+ * Shows what a browser console would: console.log/info/warn/error/debug from the
+ * page and the embedded components, uncaught errors, and unhandled rejections.
+ * Studio's own status messages (session, cache, script loading) go in the same
+ * list, tagged "studio"; failed HTTP calls are tagged "network". Levels: log | info | warn | error | debug.
+ */
+const CONSOLE_MAX_ENTRIES = 500;
+const CONSOLE_MAX_LENGTH = 4000;
+const nativeConsole = {};
+let consoleHookBusy = false;
+let consoleRenderQueued = false;
+
+function normalizeConsoleLevel(level) {
+  // logConsole() historically used ok/warn/err; map those onto console levels.
+  return ({ ok: 'info', err: 'error' })[level] || level || 'log';
 }
-function pushEvent(message) {
-  eventEntries.push({ time: new Date(), message });
-  renderEvents();
+
+function formatConsoleArg(arg) {
+  if (typeof arg === 'string') return arg;
+  if (arg instanceof Error) return arg.stack ? arg.stack.split('\n').slice(0, 4).join('\n') : `${arg.name}: ${arg.message}`;
+  if (arg === undefined) return 'undefined';
+  if (typeof arg === 'function') return `ƒ ${arg.name || 'anonymous'}()`;
+  if (arg && typeof arg === 'object') {
+    if (arg instanceof Element) return `<${arg.tagName.toLowerCase()}>`;
+    try {
+      const seen = new WeakSet();
+      return JSON.stringify(arg, (_k, v) => {
+        if (typeof v === 'object' && v !== null) {
+          if (seen.has(v)) return '[Circular]';
+          seen.add(v);
+        }
+        return v;
+      }, 2);
+    } catch (_) { return String(arg); }
+  }
+  return String(arg);
 }
-function pushLifecycle(message) {
-  lifecycleEntries.push({ time: new Date(), message });
-  renderLifecycle();
+
+function formatConsoleArgs(args) {
+  let first = args[0];
+  let rest = args.slice(1);
+  // Support the common printf-style placeholders: %s %d %i %f %o %O %j
+  if (typeof first === 'string' && /%[sdifoOj]/.test(first) && rest.length) {
+    first = first.replace(/%[sdifoOjc%]/g, token => {
+      if (token === '%%') return '%';
+      if (token === '%c') { rest.shift(); return ''; }
+      return rest.length ? formatConsoleArg(rest.shift()) : token;
+    });
+    args = [first, ...rest];
+  }
+  const text = args.map(formatConsoleArg).join(' ');
+  return text.length > CONSOLE_MAX_LENGTH ? `${text.slice(0, CONSOLE_MAX_LENGTH)}… (truncated)` : text;
 }
-function pushTiming(label, ms) {
-  timingEntries.push({ time: new Date(), label, ms });
-  renderTiming();
+
+/** Keep tokens out of the visible log (same spirit as maskUrl for requests). */
+function redactSecrets(text) {
+  return String(text).replace(
+    /((?:app[-_]?key|user[-_]?token|server[-_]?token|access[-_]?token|authorization|x-array-[a-z-]*token)["']?\s*[:=]\s*["']?(?:Bearer\s+)?)([A-Za-z0-9._~+/=-]{12,})/gi,
+    (_m, prefix, value) => `${prefix}${maskToken(value)}`
+  );
+}
+
+function addConsoleEntry(level, message, source = 'console') {
+  consoleEntries.push({ time: new Date(), level, source, message: redactSecrets(message) });
+  if (consoleEntries.length > CONSOLE_MAX_ENTRIES) consoleEntries.splice(0, consoleEntries.length - CONSOLE_MAX_ENTRIES);
+  scheduleConsoleRender();
+}
+
+/** Studio's own status line (session, cache, script loading…). */
+function logConsole(message, level = 'info', tag = 'studio') {
+  addConsoleEntry(normalizeConsoleLevel(level), String(message), 'studio');
+}
+
+function installConsoleCapture() {
+  if (nativeConsole.installed) return;
+  nativeConsole.installed = true;
+  ['log', 'info', 'warn', 'error', 'debug'].forEach(level => {
+    nativeConsole[level] = console[level].bind(console);
+    console[level] = (...args) => {
+      nativeConsole[level](...args);
+      if (consoleHookBusy) return; // never log from inside our own rendering
+      consoleHookBusy = true;
+      try { addConsoleEntry(level, formatConsoleArgs(args)); } catch (_) {}
+      finally { consoleHookBusy = false; }
+    };
+  });
+  window.addEventListener('error', e => {
+    // Resource load failures (img/script) have no message; those surface via Issues/script logging.
+    if (!e.message) return;
+    const where = e.filename ? ` (${String(e.filename).split('/').pop()}:${e.lineno || 0})` : '';
+    const prefix = /^Uncaught\b/.test(e.message) ? '' : 'Uncaught ';
+    addConsoleEntry('error', `${prefix}${e.message}${where}`);
+  });
+  window.addEventListener('unhandledrejection', e => {
+    const reason = e.reason instanceof Error ? e.reason.message : formatConsoleArg(e.reason);
+    addConsoleEntry('error', `Unhandled promise rejection: ${reason}`);
+  });
+}
+
+function scheduleConsoleRender() {
+  if (consoleRenderQueued) return;
+  consoleRenderQueued = true;
+  requestAnimationFrame(() => {
+    consoleRenderQueued = false;
+    renderConsole();
+  });
 }
 
 function renderConsole() {
-  if (!consoleEntries.length) { $('consolePane').innerHTML = '<div class="empty">Relevant logs only.</div>'; return; }
-  $('consolePane').innerHTML = consoleEntries.map(e =>
-    `<div class="log-line ${e.level}">[${e.time.toLocaleTimeString()}] [${e.tag}] ${escapeHtml(e.message)}</div>`
-  ).join('');
-  $('consolePane').scrollTop = $('consolePane').scrollHeight;
-}
-function renderEvents() {
-  $('eventsPane').innerHTML = eventEntries.length
-    ? eventEntries.map(e => `<div class="log-line">[${e.time.toLocaleTimeString()}] ${escapeHtml(e.message)}</div>`).join('')
-    : '<div class="empty">Session and component events.</div>';
-}
-function renderLifecycle() {
-  $('lifecyclePane').innerHTML = lifecycleEntries.length
-    ? lifecycleEntries.map(e => `<div class="log-line">[${e.time.toLocaleTimeString()}] ${escapeHtml(e.message)}</div>`).join('')
-    : '<div class="empty">Lifecycle markers will appear here.</div>';
-}
-function renderTiming() {
-  $('timingPane').innerHTML = timingEntries.length
-    ? timingEntries.map(e => `<div class="log-line mono">[${e.time.toLocaleTimeString()}] ${escapeHtml(e.label)} — ${e.ms}ms</div>`).join('')
-    : '<div class="empty">Timing appears after loads and requests.</div>';
+  const pane = $('consolePane');
+  if (!pane) return;
+  // HTTP failures are listed under Issues; the badge counts script/runtime errors.
+  const errors = consoleEntries.filter(e => e.level === 'error' && e.source !== 'network').length;
+  setTabCount('consoleCount', errors);
+  if (!consoleEntries.length) { pane.innerHTML = '<div class="empty">No console output yet.</div>'; return; }
+  const stickToBottom = pane.scrollHeight - pane.scrollTop - pane.clientHeight < 40;
+  pane.innerHTML = consoleEntries.map(e => {
+    const time = e.time.toLocaleTimeString([], { hour12: false });
+    const source = e.source !== 'console' ? `<span class="log-src">${escapeHtml(e.source)}</span>` : '';
+    return `<div class="log-line ${e.level}"><span class="log-time">${time}</span>${source}<span class="log-msg">${escapeHtml(e.message)}</span></div>`;
+  }).join('');
+  if (stickToBottom) pane.scrollTop = pane.scrollHeight;
 }
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
@@ -682,7 +906,6 @@ function ensureSession(appKey, userToken, environment, durationMinutes) {
   const sameSession = activeSession.appKey === appKey && activeSession.userToken === userToken;
   if (sameSession && activeSession.startedAt) {
     logConsole('Same appKey/userToken detected. Countdown preserved.', 'ok', 'session');
-    pushEvent('Same session detected — timer preserved');
     return false;
   }
   activeSession = {
@@ -695,8 +918,6 @@ function ensureSession(appKey, userToken, environment, durationMinutes) {
   };
   startCountdown();
   logConsole('New session detected. Countdown restarted.', 'warn', 'session');
-  pushEvent('New session created');
-  pushLifecycle('session:created');
   return true;
 }
 
@@ -709,45 +930,62 @@ function resetSession() {
   updateSessionUi();
   updateHealthUi();
   logConsole('Session reset.', 'warn', 'session');
-  pushEvent('Session reset');
   setStatusMessage('Session reset');
 }
 
-function clearArraySessionStorage() {
-  const keys = [];
-  for (let i = 0; i < sessionStorage.length; i += 1) {
-    const key = sessionStorage.key(i);
-    if (!key) continue;
-    if (/array/i.test(key)) keys.push(key);
+const ACS_STORAGE_PREFIX = 'acs.';
+const CLEAR_RELOAD_KEY = 'acs.clearReload.v1';
+
+function snapshotIdeLocalStorage() {
+  const kept = {};
+  for (let i = 0; i < localStorage.length; i += 1) {
+    const key = localStorage.key(i);
+    if (key && key.startsWith(ACS_STORAGE_PREFIX)) kept[key] = localStorage.getItem(key);
   }
-  keys.forEach(key => sessionStorage.removeItem(key));
-  return keys.length;
+  return kept;
 }
 
-function resetScriptLoadCache() {
+function restoreIdeLocalStorage(kept) {
+  Object.entries(kept || {}).forEach(([key, value]) => {
+    try { localStorage.setItem(key, value); } catch (_) {}
+  });
+}
+
+/** Wipe renderer storage Array embeds use (not limited to keys containing "array"). */
+function clearRendererWebStorage({ preserveIde = true } = {}) {
+  const kept = preserveIde ? snapshotIdeLocalStorage() : {};
+  let localCount = 0;
+  let sessionCount = 0;
+  try {
+    localCount = localStorage.length;
+    localStorage.clear();
+  } catch (_) {}
+  try {
+    sessionCount = sessionStorage.length;
+    sessionStorage.clear();
+  } catch (_) {}
+  if (preserveIde) restoreIdeLocalStorage(kept);
+  return { localCount, sessionCount, preservedIde: Object.keys(kept).length };
+}
+
+/** Remove embed script tags and loader map so the next load fetches fresh. */
+function purgeEmbedScripts() {
   SCRIPT_LOADS.clear();
-  // Keep already-executed embed scripts registered; only reset the loader map.
   [...document.scripts].forEach(script => {
-    const src = script.src || script.dataset.acsSrc;
+    const src = script.src || script.dataset.acsSrc || '';
     if (!src) return;
     if (!/embed\.array\.io/i.test(src) && !script.dataset.acsSrc) return;
-    script.dataset.loaded = 'true';
-    SCRIPT_LOADS.set(src, Promise.resolve());
+    try { script.remove(); } catch (_) {}
   });
+  if (window._cacheHtml) window._cacheHtml = {};
 }
 
 function clearRuntimeMemory() {
   httpRequests = [];
-  selectedRequestId = null;
   consoleEntries = [];
-  eventEntries = [];
-  lifecycleEntries = [];
-  timingEntries = [];
   lastLoadResult = null;
   currentComponentEl = null;
-  resetScriptLoadCache();
-
-  if (window._cacheHtml) window._cacheHtml = {};
+  purgeEmbedScripts();
 
   const container = $('componentContainer');
   if (container) container.innerHTML = '';
@@ -756,114 +994,634 @@ function clearRuntimeMemory() {
     base: 'idle', component: 'idle', defined: 'idle', rendered: 'idle', api: 'idle', session: health.session
   };
 
-  $('httpDetail').innerHTML = '<div class="empty">Select a request.</div>';
-  renderSmartAnalysis(null);
   renderHttp();
   renderConsole();
-  renderEvents();
-  renderLifecycle();
-  renderTiming();
   updateHealthUi();
   updatePreviewChrome('Cache cleared · not loaded');
 }
 
-async function clearCache({ includeHttpCache = true } = {}) {
-  const removedSessionKeys = clearArraySessionStorage();
-  clearRuntimeMemory();
+function stashFormForReload() {
+  const payload = {
+    appKey: $('appKey')?.value || '',
+    userToken: $('userToken')?.value || '',
+    environment: $('environment')?.value || 'sandbox',
+    apiUrl: $('apiUrl')?.value || '',
+    tokenLife: $('tokenLife')?.value || '30',
+    customTokenLife: $('customTokenLife')?.value || '',
+    componentHeight: $('componentHeight')?.value || '',
+    scriptOverride: $('scriptOverride')?.value || '',
+    extraAttrs: $('extraAttrs')?.value || '',
+    selectedComponentKey,
+    theme: document.documentElement.dataset.theme || 'light'
+  };
+  try { sessionStorage.setItem(CLEAR_RELOAD_KEY, JSON.stringify(payload)); } catch (_) {}
+}
 
-  let httpCacheCleared = false;
-  if (includeHttpCache && window.acsNative?.clearHttpCache) {
+function restoreFormAfterReload() {
+  let raw = null;
+  try { raw = sessionStorage.getItem(CLEAR_RELOAD_KEY); } catch (_) {}
+  if (!raw) return false;
+  try { sessionStorage.removeItem(CLEAR_RELOAD_KEY); } catch (_) {}
+  let data = null;
+  try { data = JSON.parse(raw); } catch (_) { return false; }
+  if (!data || typeof data !== 'object') return false;
+  if (data.appKey != null && $('appKey')) $('appKey').value = data.appKey;
+  if (data.userToken != null && $('userToken')) $('userToken').value = data.userToken;
+  if (data.environment && $('environment')) $('environment').value = data.environment;
+  if (data.apiUrl != null && $('apiUrl')) $('apiUrl').value = data.apiUrl;
+  if (data.tokenLife && $('tokenLife')) $('tokenLife').value = data.tokenLife;
+  if (data.customTokenLife != null && $('customTokenLife')) $('customTokenLife').value = data.customTokenLife;
+  if (data.componentHeight != null && $('componentHeight')) $('componentHeight').value = data.componentHeight;
+  if (data.scriptOverride != null && $('scriptOverride')) $('scriptOverride').value = data.scriptOverride;
+  if (data.extraAttrs != null && $('extraAttrs')) $('extraAttrs').value = data.extraAttrs;
+  if (data.selectedComponentKey) selectedComponentKey = data.selectedComponentKey;
+  if (data.theme) applyTheme(data.theme);
+  syncEnvDefaults();
+  if (data.apiUrl) $('apiUrl').value = data.apiUrl;
+  updatePreviewChrome('Cache cleared · ready to Create session');
+  setStatusMessage('Cache cleared — create a new session to load');
+  logConsole('Embed storage + in-memory scripts were fully cleared via reload.', 'ok', 'cache');
+  return true;
+}
+
+async function clearElectronStorage({ includeLocalStorage = true } = {}) {
+  const details = { http: false, storage: false };
+  if (window.acsNative?.clearHttpCache) {
     try {
       await window.acsNative.clearHttpCache();
-      httpCacheCleared = true;
+      details.http = true;
     } catch (err) {
       logConsole(`HTTP cache clear failed: ${err.message || err}`, 'warn', 'cache');
     }
   }
-
+  if (window.acsNative?.clearStorageData) {
+    try {
+      const storages = [
+        'appcache',
+        'cookies',
+        'filesystem',
+        'indexdb',
+        'shadercache',
+        'websql',
+        'serviceworkers',
+        'cachestorage'
+      ];
+      if (includeLocalStorage) storages.push('localstorage');
+      await window.acsNative.clearStorageData({ storages });
+      details.storage = true;
+    } catch (err) {
+      logConsole(`Storage clear failed: ${err.message || err}`, 'warn', 'cache');
+    }
+  }
   if (window.caches?.keys) {
     try {
       const keys = await caches.keys();
       await Promise.all(keys.map(key => caches.delete(key)));
     } catch (_) {}
   }
+  return details;
+}
+
+/**
+ * Clear cache must wipe embed persistence (IndexedDB / cookies / web storage)
+ * and reload the window. Array scripts keep user/alert state in memory after
+ * first define; removing the DOM node alone is not enough.
+ */
+async function clearCache({ includeHttpCache = true, reload = true } = {}) {
+  const ideSnap = snapshotIdeLocalStorage();
+  clearRuntimeMemory();
+  const web = clearRendererWebStorage({ preserveIde: true });
+  const electron = includeHttpCache
+    ? await clearElectronStorage({ includeLocalStorage: true })
+    : { http: false, storage: false };
+  // Electron clearStorageData may wipe localStorage again — restore IDE prefs.
+  restoreIdeLocalStorage(ideSnap);
 
   logConsole(
-    `Cache cleared (devtools, script map, Array HTML cache, ${removedSessionKeys} sessionStorage key(s)${httpCacheCleared ? ', HTTP cache' : ''}).`,
+    `Cache cleared (sessionStorage ${web.sessionCount}, localStorage ${web.localCount}, IDE keys kept ${web.preservedIde}${electron.http ? ', HTTP' : ''}${electron.storage ? ', IndexedDB/cookies' : ''}).`,
     'ok',
     'cache'
   );
-  pushEvent('Cache cleared');
-  setStatusMessage('Cache cleared');
+  setStatusMessage(reload ? 'Cache cleared — reloading…' : 'Cache cleared');
+
+  if (reload) {
+    stashFormForReload();
+    // Keep IDE prefs across reload; stash holds credentials for one restore.
+    restoreIdeLocalStorage(ideSnap);
+    location.reload();
+  }
 }
 
 async function resetAllLocalData() {
   const ok = confirm(
-    'Reset ALL local data?\n\nThis removes:\n• IDE preferences\n• Theme\n• Runtime cache / HTTP cache\n• Array sessionStorage\n\nYou will need to re-enter credentials.'
+    'Reset ALL local data?\n\nThis removes:\n• IDE preferences\n• Theme\n• Runtime cache / HTTP cache\n• IndexedDB, cookies, local/session storage\n\nThe window will reload. Credentials are cleared.'
   );
   if (!ok) return;
 
   clearRuntimeMemory();
-  clearArraySessionStorage();
-  localStorage.removeItem(STORAGE_KEY);
-  localStorage.removeItem(THEME_KEY);
-  localStorage.removeItem('acs.clientProfiles.v1');
+  activeSession = { appKey: null, userToken: null, environment: null, startedAt: null, expiresAt: null, duration: 30 * 60 * 1000 };
+  clearRendererWebStorage({ preserveIde: false });
+  await clearElectronStorage({ includeLocalStorage: true });
 
   $('appKey').value = '';
   $('userToken').value = '';
   $('scriptOverride').value = '';
   $('extraAttrs').value = '';
+  try { sessionStorage.removeItem(CLEAR_RELOAD_KEY); } catch (_) {}
 
-  if (window.acsNative?.clearHttpCache) {
-    try { await window.acsNative.clearHttpCache(); } catch (_) {}
-  }
-  if (window.caches?.keys) {
-    try {
-      const keys = await caches.keys();
-      await Promise.all(keys.map(key => caches.delete(key)));
-    } catch (_) {}
-  }
-
-  applyTheme('light');
-  logConsole('All local data reset.', 'warn', 'cache');
-  pushEvent('All local data reset');
-  setStatusMessage('All local data reset');
+  logConsole('All local data reset — reloading…', 'warn', 'cache');
+  location.reload();
 }
 
+/* ── Issues tab ──────────────────────────────────────────────────────────────
+ * Status codes + a short explanation of what probably went wrong.
+ * Explanations come from api-issues.js (generated from the Array OpenAPI specs,
+ * Postman collections and docs by tools/build-api-issues.py). Requests are
+ * matched to an endpoint by method + path; anything undocumented falls back to a
+ * generic explanation for that status code.
+ */
+const API_ISSUES = window.ARRAY_API_ISSUES || { families: [], bureau: {} };
+
+/* Which API families each component calls (best guess from the component names -
+ * adjust here if a component's Issues reference looks wrong). Family ids match
+ * tools/build-api-issues.py: user, verification, enrollment, reports, management,
+ * alerts, idp, neighborhood, offers, payment. */
+const COMPONENT_API_FAMILIES = {
+  accountEnroll: ['user', 'verification', 'enrollment'],
+  authenticationKBA: ['verification'],
+  login: ['user', 'verification'],
+  creditOverview: ['reports', 'management', 'alerts'],
+  creditReport1b: ['reports'],
+  creditReport3b: ['reports'],
+  creditReportCondensed1b: ['reports'],
+  creditScoreDetails: ['reports', 'management'],
+  mcmCreditProtection: ['reports', 'alerts'],
+  debtAnalysis: ['reports'],
+  scoreInsights: ['reports', 'management'],
+  scoreSimulator: ['management'],
+  scoreCoach: ['reports', 'management'],
+  creditScore1b: ['management', 'reports'],
+  creditScore3b: ['management', 'reports'],
+  creditAlerts: ['alerts'],
+  ads: ['offers'],
+  identityProtect: ['idp', 'alerts'],
+  identityProtectV2: ['idp', 'alerts'],
+  identityProtectPlus: ['idp', 'alerts'],
+  neighborhoodWatch: ['neighborhood'],
+  breachScan: ['idp'],
+  personalInfoProtectionScan: ['idp', 'enrollment'],
+  personalInfoProtectionPhoneScan: ['idp', 'enrollment'],
+  personalInfoProtectionScanResults: ['idp', 'enrollment'],
+  personalInfoProtectionDashboard: ['idp', 'enrollment'],
+  subscriptionManager: ['enrollment', 'payment'],
+  rentReporting: ['enrollment', 'payment'],
+  studentLoanNavigator: ['enrollment', 'user'],
+  studentLoanAid: ['enrollment', 'user'],
+  debtNavigator: ['enrollment', 'user'],
+  arrayPlusBasicMini: ['enrollment', 'reports', 'offers'],
+  arrayPlusBasic: ['enrollment', 'reports', 'offers'],
+  arrayPlusUpgradedMini: ['enrollment', 'reports', 'offers'],
+  arrayPlusUpgraded: ['enrollment', 'reports', 'offers'],
+  financialLinks: ['idp'],
+  myHomeValue: ['enrollment', 'user'],
+  myHomeValueMini: ['enrollment', 'user'],
+  myMoneyPlan: ['reports', 'enrollment']
+};
+
+/* Used when a status code isn't documented for the endpoint (or the URL isn't a known Array API). */
+const GENERIC_STATUS_EXPLANATIONS = {
+  network: "The request never reached the server: no internet connection, blocked by CORS, or the host couldn't be resolved.",
+  400: 'A required parameter is missing or a value is invalid.',
+  401: "Not authorized: the customer may not be verified, or you're not allowed to call this operation.",
+  403: 'The API token is missing, expired, or invalid, or it belongs to a different environment (Sandbox vs Production).',
+  404: "The endpoint, script, or object (e.g. userId) couldn't be found.",
+  408: 'The customer cancelled the request, or it timed out.',
+  409: 'Conflict with the current state, e.g. the value already exists or active enrollments remain.',
+  412: 'A request header (such as content-type) has an invalid value.',
+  422: 'The customer record is missing information needed to process this request.',
+  429: 'Rate limited: too many requests. Wait a moment and retry.',
+  '5xx': 'Server-side error at Array or an upstream provider. Retry later; if it persists, contact Array support.'
+};
+
+const ENDPOINT_INDEX = (() => {
+  const list = [];
+  API_ISSUES.families.forEach(family => family.endpoints.forEach(ep => {
+    const pattern = ep.path.replace(/\/+$/, '').split('/')
+      .map(seg => /^\{.+\}$/.test(seg) ? '[^/]+' : seg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+      .join('/');
+    list.push({ ...ep, family: family.id, familyLabel: family.label, re: new RegExp(`^${pattern}/?$`), dynamic: ep.path.includes('{') });
+  }));
+  // Literal paths first so /alerts/v2/idp wins over /alerts/v2/{alertId}.
+  return list.sort((a, b) => Number(a.dynamic) - Number(b.dynamic));
+})();
+
+function urlPathname(url) {
+  try { return new URL(url, location.href).pathname; }
+  catch (_) { return String(url || '').split('?')[0]; }
+}
+
+function findEndpoint(method, url) {
+  const path = urlPathname(url);
+  return ENDPOINT_INDEX.find(ep => ep.method === method && ep.re.test(path)) || null;
+}
+
+function genericExplanation(status) {
+  if (GENERIC_STATUS_EXPLANATIONS[status]) return GENERIC_STATUS_EXPLANATIONS[status];
+  if (status >= 500) return GENERIC_STATUS_EXPLANATIONS['5xx'];
+  if (status >= 400) return 'The request was rejected by the server.';
+  return '';
+}
+
+/** Per-bureau notes from the x-array-*-error / x-array-*-report-status response headers. */
+function bureauNotes(headers) {
+  const info = API_ISSUES.bureau || {};
+  const notes = [];
+  Object.entries(info.bureaus || {}).forEach(([id, name]) => {
+    const error = headers[`x-array-${id}-error`];
+    const status = headers[`x-array-${id}-report-status`];
+    if (error != null && String(error) !== '0') {
+      notes.push(`${name} (${error}): ${info.errors?.[error] || 'The bureau responded with an error.'}`);
+    } else if (status) {
+      notes.push(`${name} (${status}): ${info.reportStatus?.[status] || "The bureau's data couldn't be used."}`);
+    }
+  });
+  return notes;
+}
+
+/**
+ * Returns an issue for a request, or null when nothing needs attention.
+ * Plain successes and expected "keep polling" codes (200/201/202/206) are not issues.
+ */
 function analyzeRequest(req) {
+  const ep = findEndpoint(req.method, req.url);
+  const notes = [];
+  let level = null;
+  let code = '';
+  let text = '';
+
   if (req.error) {
-    return { problem: 'Request never reached server.', confidence: '90%', fix: 'Check internet connection or CORS.', code: 'network' };
+    level = 'error'; code = 'ERR'; text = GENERIC_STATUS_EXPLANATIONS.network;
+  } else if (req.status) {
+    const status = req.status;
+    code = String(status);
+    if (status >= 400) {
+      level = 'error';
+      text = ep?.codes[code] || genericExplanation(status);
+    } else if (ep?.codes[code] && ![200, 201, 202, 206].includes(status)) {
+      level = 'warn'; // documented non-200 outcome, e.g. 204 / 304
+      text = ep.codes[code];
+    }
+
+    if (ep?.family === 'reports' && req.method === 'GET') {
+      const bureau = bureauNotes(req.responseHeaders || {});
+      if (bureau.length) {
+        notes.push(...bureau);
+        if (!level) {
+          level = 'warn';
+          text = `The report was returned, but at least one bureau didn't contribute usable data.`;
+        }
+      }
+    }
+    if (ep?.path === '/api/report/v2/scoretracker' && status === 200 && /"creditScoreHistory"\s*:\s*\[\s*\]/.test(req.responseBody || '')) {
+      level = level || 'warn';
+      text = text || 'The score history is empty. A missing or invalid `bureau` or `userId` still returns 200 with no scores.';
+    }
+    if ((status === 401 || status === 403) && activeSession.expiresAt && req.startedAt > activeSession.expiresAt) {
+      notes.push('The Studio session timer had already expired when this request was made. Paste a fresh userToken and Load again.');
+    }
   }
-  if (req.status === 401) {
-    return { problem: 'User token likely expired.', confidence: '98%', fix: 'Refresh user token.', code: '401' };
-  }
-  if (req.status === 403) {
-    return { problem: 'Environment mismatch.', confidence: '92%', fix: 'Verify Production vs Sandbox.', code: '403' };
-  }
-  if (req.status === 404) {
-    return { problem: 'Component script or endpoint missing.', confidence: '95%', fix: 'Verify component path.', code: '404' };
-  }
-  if (req.status >= 500) {
-    return { problem: 'Upstream server error.', confidence: '85%', fix: 'Retry later or check Array status.', code: String(req.status) };
-  }
-  return null;
+
+  if (!level) return null;
+  return { req, ep, level, code, text, notes, component: req.component };
 }
 
-function renderSmartAnalysis(_req) {
-  // Smart analysis panel lived in the removed inspector.
+/** Group repeats (e.g. a failing poll) so one problem shows once, with a count. */
+function collectIssues() {
+  const groups = new Map();
+  httpRequests.forEach(req => { // httpRequests is newest-first
+    const issue = analyzeRequest(req);
+    if (!issue) return;
+    const target = issue.ep ? issue.ep.path : urlPathname(req.url);
+    const key = `${req.method}|${target}|${issue.code}|${issue.component || ''}`;
+    const existing = groups.get(key);
+    if (existing) existing.count += 1;
+    else groups.set(key, { ...issue, key, count: 1 });
+  });
+  return [...groups.values()];
 }
+
+function maskHeaders(headers) {
+  const masked = {};
+  Object.entries(headers || {}).forEach(([k, v]) => {
+    masked[k] = /token|authorization|cookie/i.test(k) ? maskToken(String(v)) : v;
+  });
+  return masked;
+}
+
+function inlineCode(text) {
+  return escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function renderIssueRow(issue) {
+  const { req, ep } = issue;
+  const name = ep ? ep.name : (urlPathname(req.url).split('/').filter(Boolean).pop() || 'Request');
+  const endpoint = ep ? `${req.method} ${ep.path}` : `${req.method} ${maskUrl(req.url).replace(/^https?:\/\//, '')}`;
+  const time = new Date(req.startedAt).toLocaleTimeString([], { hour12: false });
+  const comp = issue.component ? `<span class="issue-chip">${escapeHtml(findComponentLabel(issue.component))}</span>` : '';
+  const count = issue.count > 1 ? `<span class="issue-chip">×${issue.count}</span>` : '';
+  const notes = issue.notes.map(n => `<div class="issue-note">${inlineCode(n)}</div>`).join('');
+  const details = [
+    `${req.method} ${maskUrl(req.url)}`,
+    `${req.error ? 'Network error: ' + req.error : 'Status ' + req.status} · ${req.duration != null ? req.duration + 'ms' : '—'}`,
+    '',
+    'Request body:', redactSecrets(req.requestBody || '(empty)'),
+    '',
+    'Response headers:', formatHeaders(maskHeaders(req.responseHeaders)),
+    '',
+    'Response body:', redactSecrets(req.responseBody || '(empty)')
+  ].join('\n');
+  return `<div class="issue-row ${issue.level}">
+    <div class="issue-code">${escapeHtml(issue.code)}</div>
+    <div class="issue-main">
+      <div class="issue-head">
+        <span class="issue-name">${escapeHtml(name)}</span>
+        <span class="issue-endpoint">${escapeHtml(endpoint)}</span>
+        ${count}${comp}
+        ${ep ? `<button type="button" class="linkish issue-ref-link" data-ref-target="${escapeHtml(`${ep.method} ${ep.path}`)}">All status codes</button>` : ''}
+        <span class="issue-time">${time}</span>
+      </div>
+      <div class="issue-text">${inlineCode(issue.text)}</div>
+      ${notes}
+      <details class="issue-details" data-issue-key="${escapeHtml(issue.key)}"${openIssueKeys.has(issue.key) ? ' open' : ''}>
+        <summary>Request &amp; response</summary><pre>${escapeHtml(details)}</pre>
+      </details>
+    </div>
+  </div>`;
+}
+
+const referenceHtmlCache = {};
+const openIssueKeys = new Set();
+let issueReferenceOpen = false;
+let issueReferenceFor = null;
+let issueReferenceTarget = null;
+
+/** One documented code, shown as a single clamped line (click to read the rest). */
+function refCodeRow(code, text, kind, isHttp) {
+  return `<div class="issue-ref-code" data-code="${escapeHtml(code)}"${isHttp ? ' data-http="1"' : ''}><b class="${kind}">${escapeHtml(code)}</b><span>${inlineCode(text)}</span></div>`;
+}
+
+/** A collapsed endpoint: name + code chips on the summary line, explanations inside. */
+function refEndpointBlock({ name, label, rows, chips, target }) {
+  return `<details class="issue-ref-endpoint"${target ? ` data-ref-endpoint="${escapeHtml(target)}"` : ''}>
+    <summary>
+      <span class="ref-name">${escapeHtml(name)}</span>
+      <span class="ref-chips">${chips}</span>
+      <code class="ref-path">${escapeHtml(label)}</code>
+    </summary>
+    <div class="ref-rows">${rows}</div>
+  </details>`;
+}
+
+/** Documented status codes for the APIs the selected component calls (+ optionally one extra family). */
+function renderIssueReference(componentKey, extraFamilyId = null) {
+  const cacheKey = `${componentKey}|${extraFamilyId || ''}`;
+  if (referenceHtmlCache[cacheKey]) return referenceHtmlCache[cacheKey];
+  const familyIds = [...(COMPONENT_API_FAMILIES[componentKey] || []), ...(extraFamilyId ? [extraFamilyId] : [])];
+  const families = familyIds.map(id => API_ISSUES.families.find(f => f.id === id)).filter(Boolean);
+  const httpKind = code => (Number(code) >= 400 ? 'err' : 'warn');
+  let body = '';
+  if (!families.length) {
+    body = '<div class="issue-ref-empty">No API reference is mapped to this component yet.</div>';
+  } else {
+    body = families.map(family => {
+      const blocks = family.endpoints.filter(ep => Object.keys(ep.codes).length).map(ep => refEndpointBlock({
+        name: ep.name,
+        label: `${ep.method} ${ep.path}`,
+        target: `${ep.method} ${ep.path}`,
+        chips: Object.keys(ep.codes).map(c => `<span class="ref-chip ${httpKind(c)}">${escapeHtml(c)}</span>`).join(''),
+        rows: Object.entries(ep.codes).map(([code, text]) => refCodeRow(code, text, httpKind(code), true)).join('')
+      })).join('');
+      return `<div class="issue-ref-family">${escapeHtml(family.label)}</div>${blocks}`;
+    }).join('');
+    const bureau = API_ISSUES.bureau;
+    if (families.some(f => f.id === 'reports') && bureau?.errors) {
+      const errors = Object.entries(bureau.errors);
+      const statuses = Object.entries(bureau.reportStatus || {});
+      body += `<div class="issue-ref-family">Credit report bureau headers</div>`
+        + refEndpointBlock({
+          name: 'Bureau error',
+          label: 'x-array-tui | exp | efx-error',
+          chips: `<span class="ref-chip">${errors.length} codes</span>`,
+          rows: errors.map(([c, t]) => refCodeRow(c, t, 'err', false)).join('')
+        })
+        + refEndpointBlock({
+          name: 'Report status',
+          label: 'x-array-tui | exp | efx-report-status',
+          chips: `<span class="ref-chip">${statuses.length} values</span>`,
+          rows: statuses.map(([c, t]) => refCodeRow(c, t, 'warn', false)).join('')
+        });
+    }
+  }
+  body += '<div class="issue-ref-nomatch" id="issueRefNoMatch" hidden></div>';
+  referenceHtmlCache[cacheKey] = body;
+  return body;
+}
+
+let issueReferenceCodeFilter = '';
+
+/** Quick filters for the HTTP codes present in the current reference (5xx collapsed into one). */
+function renderReferenceChips() {
+  const holder = $('issueRefChips');
+  const body = $('issueRefBody');
+  if (!holder || !body) return;
+  const codes = new Set();
+  body.querySelectorAll('.issue-ref-code[data-http]').forEach(row => {
+    codes.add(row.dataset.code.startsWith('5') ? '5xx' : row.dataset.code);
+  });
+  const sorted = [...codes].sort();
+  if (issueReferenceCodeFilter && !codes.has(issueReferenceCodeFilter)) issueReferenceCodeFilter = '';
+  holder.hidden = sorted.length === 0;
+  holder.innerHTML = ['', ...sorted].map(code =>
+    `<button type="button" class="ref-filter${code === issueReferenceCodeFilter ? ' active' : ''}" data-filter="${code}" aria-pressed="${code === issueReferenceCodeFilter}">${code || 'All'}</button>`
+  ).join('');
+}
+
+/**
+ * Filter the reference row by row. Text search matches a code row's code/wording,
+ * or an endpoint's name/path (which keeps all of that endpoint's rows). Code chips match
+ * the HTTP status. While filtering, matching endpoints open; clearing collapses them again.
+ */
+function applyReferenceFilter() {
+  const input = $('issueRefSearch');
+  const body = $('issueRefBody');
+  if (!input || !body) return;
+  const q = input.value.trim().toLowerCase();
+  const chip = issueReferenceCodeFilter;
+  const filtering = !!q || !!chip;
+  let rowsShown = 0;
+  let rowsTotal = 0;
+  let blocksShown = 0;
+
+  body.querySelectorAll('.issue-ref-endpoint').forEach(block => {
+    const head = `${block.querySelector('.ref-name').textContent} ${block.querySelector('.ref-path').textContent}`.toLowerCase();
+    const headMatches = !!q && head.includes(q);
+    let visible = 0;
+    block.querySelectorAll('.issue-ref-code').forEach(row => {
+      rowsTotal += 1;
+      const code = row.dataset.code;
+      const codeOk = !chip || (row.dataset.http && (chip === '5xx' ? code.startsWith('5') : code === chip));
+      const textOk = !q || headMatches || row.textContent.toLowerCase().includes(q);
+      const show = !!codeOk && textOk;
+      row.hidden = !show;
+      if (show) { visible += 1; rowsShown += 1; }
+    });
+    block.hidden = visible === 0;
+    if (visible) blocksShown += 1;
+    block.open = filtering && visible > 0;
+  });
+
+  body.querySelectorAll('.issue-ref-family').forEach(heading => {
+    let node = heading.nextElementSibling;
+    let hasVisible = false;
+    while (node && !node.classList.contains('issue-ref-family')) {
+      if (node.classList.contains('issue-ref-endpoint') && !node.hidden) hasVisible = true;
+      node = node.nextElementSibling;
+    }
+    heading.hidden = filtering && !hasVisible;
+  });
+
+  const noMatch = $('issueRefNoMatch');
+  if (noMatch) {
+    noMatch.hidden = !(filtering && blocksShown === 0);
+    noMatch.textContent = q
+      ? `Nothing matches “${input.value.trim()}”. Try a status code like 404, or part of an endpoint name.`
+      : `No ${chip} responses are documented for these APIs.`;
+  }
+  $('issueRefCount').textContent = filtering ? `${rowsShown} of ${rowsTotal}` : `${rowsTotal} codes`;
+}
+
+/* The reference lives in a slide-out drawer (Issues tab only) so it stays out of the way. */
+function openReferenceDrawer(target = null) {
+  issueReferenceOpen = true;
+  issueReferenceTarget = target;
+  if (target) { // don't let an old search/filter hide the endpoint we're jumping to
+    if ($('issueRefSearch')) $('issueRefSearch').value = '';
+    issueReferenceCodeFilter = '';
+  }
+  renderReferenceDrawer();
+}
+function closeReferenceDrawer() {
+  issueReferenceOpen = false;
+  issueReferenceTarget = null;
+  renderReferenceDrawer();
+}
+function renderReferenceDrawer() {
+  const drawer = $('issueRefDrawer');
+  if (!drawer) return;
+  const onIssues = activeDevtoolsTab() === 'issues';
+  const show = issueReferenceOpen && onIssues;
+  const btn = $('statusRefBtn');
+  if (btn) {
+    btn.hidden = !onIssues;
+    btn.setAttribute('aria-pressed', String(show));
+  }
+  drawer.hidden = !show;
+  issueReferenceFor = selectedComponentKey; // closed drawers re-render lazily on open
+  if (!show) return;
+
+  $('issueRefSub').textContent = findComponentLabel(selectedComponentKey);
+  const target = issueReferenceTarget;
+  let extraFamily = null;
+  if (target) {
+    const ep = ENDPOINT_INDEX.find(e => `${e.method} ${e.path}` === target);
+    if (ep && !(COMPONENT_API_FAMILIES[selectedComponentKey] || []).includes(ep.family)) extraFamily = ep.family;
+  }
+  const body = $('issueRefBody');
+  body.innerHTML = renderIssueReference(selectedComponentKey, extraFamily);
+  renderReferenceChips();
+  applyReferenceFilter();
+  if (target) {
+    issueReferenceTarget = null;
+    const el = [...body.querySelectorAll('[data-ref-endpoint]')].find(n => n.dataset.refEndpoint === target);
+    if (el) {
+      el.hidden = false;
+      el.open = true;
+      el.scrollIntoView({ block: 'start' });
+      el.classList.add('flash');
+    }
+  }
+}
+
+function renderIssues() {
+  const pane = $('issuesPane');
+  if (!pane) return;
+  const issues = collectIssues();
+  setTabCount('issuesCount', issues.length);
+
+  const hasSession = !!(activeSession?.userToken && activeSession?.expiresAt && Date.now() < activeSession.expiresAt);
+  let list;
+  if (issues.length) {
+    list = issues.map(renderIssueRow).join('');
+  } else if (!httpRequests.length && !hasSession) {
+    list = `<div class="issue-empty"><b>Ready</b><span><button type="button" class="linkish" id="issuesOpenSessionBtn">Set up a session</button> to start capturing API status codes.</span></div>`;
+  } else if (!httpRequests.length) {
+    list = `<div class="issue-empty"><b>No issues</b><span>No API requests yet for this session.</span></div>`;
+  } else {
+    list = `<div class="issue-empty ok"><b>No issues</b><span>${httpRequests.length} request${httpRequests.length === 1 ? '' : 's'} captured, none with a problem status.</span></div>`;
+  }
+
+  const scrollTop = pane.scrollTop;
+  pane.innerHTML = `<div class="issues-list">${list}</div>`;
+  pane.scrollTop = scrollTop;
+}
+
+$('issuesPane')?.addEventListener('toggle', e => {
+  const details = e.target;
+  if (!(details instanceof HTMLDetailsElement)) return;
+  if (details.dataset.issueKey) {
+    if (details.open) openIssueKeys.add(details.dataset.issueKey);
+    else openIssueKeys.delete(details.dataset.issueKey);
+  }
+}, true);
+$('issuesPane')?.addEventListener('click', e => {
+  const link = e.target.closest('.issue-ref-link');
+  if (link) openReferenceDrawer(link.dataset.refTarget);
+});
+$('statusRefBtn')?.addEventListener('click', () => {
+  if (issueReferenceOpen) closeReferenceDrawer();
+  else openReferenceDrawer();
+});
+$('issueRefCloseBtn')?.addEventListener('click', closeReferenceDrawer);
+$('issueRefSearch')?.addEventListener('input', applyReferenceFilter);
+$('issueRefChips')?.addEventListener('click', e => {
+  const btn = e.target.closest('.ref-filter');
+  if (!btn) return;
+  issueReferenceCodeFilter = btn.dataset.filter;
+  renderReferenceChips();
+  applyReferenceFilter();
+});
+$('issueRefBody')?.addEventListener('click', e => {
+  const row = e.target.closest('.issue-ref-code');
+  if (row) row.classList.toggle('open'); // read the full explanation
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || !issueReferenceOpen || $('issueRefDrawer').hidden) return;
+  const search = $('issueRefSearch');
+  if ((search && search.value) || issueReferenceCodeFilter) { // first Esc clears filters, second closes the drawer
+    if (search) search.value = '';
+    issueReferenceCodeFilter = '';
+    renderReferenceChips();
+    applyReferenceFilter();
+  } else {
+    closeReferenceDrawer();
+  }
+});
 
 function maskUrl(url) {
   return String(url || '')
     .replace(/(appKey=)[^&]+/ig, '$1...')
     .replace(/(userToken=)[^&]+/ig, '$1...')
     .replace(/(token=)[^&]+/ig, '$1...');
-}
-
-function statusClass(status, error) {
-  if (error || !status || status >= 400) return 'err';
-  if (status >= 300) return 'warn';
-  return 'ok';
 }
 
 function setTabCount(id, value) {
@@ -879,68 +1637,7 @@ function renderHttp() {
   const failed = httpRequests.filter(r => r.error || (r.status && r.status >= 400)).length;
   health.api = !httpRequests.length ? (health.api === 'idle' ? 'idle' : health.api) : failed ? 'err' : 'ok';
   updateHealthUi();
-  setTabCount('networkCount', httpRequests.length);
-
-  if (!httpRequests.length) {
-    const hasSession = !!(activeSession?.userToken && activeSession?.expiresAt && Date.now() < activeSession.expiresAt);
-    setTabCount('issuesCount', hasSession ? 0 : 2);
-    $('httpList').innerHTML = hasSession
-      ? `<div class="issue-cards"><div class="issue-card ok"><div class="issue-title">No issues</div><div class="issue-body">No HTTP traffic yet for this session.</div></div></div>`
-      : `<div class="issue-cards">
-      <div class="issue-card ok">
-        <div class="issue-title">Ready</div>
-        <div class="issue-body">Load a session to start inspecting component traffic.</div>
-      </div>
-      <div class="issue-card warn">
-        <div class="issue-title">Session data unavailable</div>
-        <div class="issue-body"><button type="button" class="linkish" id="issuesOpenSessionBtn">Set up session</button> to populate live data.</div>
-      </div>
-    </div>`;
-    $('networkPane').innerHTML = '<div class="empty">Network summary.</div>';
-    return;
-  }
-  setTabCount('issuesCount', failed || 0);
-  const rows = httpRequests.map(r => {
-    const active = r.id === selectedRequestId ? ' active' : '';
-    return `<div class="req-row${active}" data-id="${r.id}">
-      <span class="method">${escapeHtml(r.method)}</span>
-      <span class="status ${statusClass(r.status, r.error)}">${r.error ? 'ERR' : (r.status || '…')}</span>
-      <span class="url" title="${escapeHtml(maskUrl(r.url))}">${escapeHtml(maskUrl(r.url))}</span>
-      <span>${r.duration != null ? r.duration + 'ms' : '—'}</span>
-      <span>${r.size != null ? r.size + 'B' : '—'}</span>
-    </div>`;
-  }).join('');
-  $('httpList').innerHTML = rows;
-  $('networkPane').innerHTML = httpRequests.map(r =>
-    `<div class="log-line mono">${escapeHtml(r.method)} ${r.status || 'ERR'} ${r.duration || 0}ms ${escapeHtml(maskUrl(r.url))}</div>`
-  ).join('');
-
-  if (selectedRequestId) {
-    const req = httpRequests.find(r => r.id === selectedRequestId);
-    if (req) renderHttpDetail(req);
-  }
-}
-
-function renderHttpDetail(req) {
-  selectedRequestId = req.id;
-  renderSmartAnalysis(req);
-  const analysis = analyzeRequest(req);
-  $('httpDetail').innerHTML = `
-    <div style="padding:8px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px">
-      <div><strong>${escapeHtml(req.method)}</strong> ${escapeHtml(maskUrl(req.url))}</div>
-      <div style="color:var(--muted);margin-top:4px">${req.error ? 'Network Error' : req.status} · ${req.duration || 0}ms · ${req.size || 0}B</div>
-    </div>
-    ${analysis ? `<div class="analysis" style="margin:8px"><h4>Smart Analysis</h4>
-      <p><strong>Problem</strong><br>${escapeHtml(analysis.problem)}</p>
-      <p><strong>Confidence</strong><br>${escapeHtml(analysis.confidence)}</p>
-      <p><strong>Suggested Fix</strong><br>${escapeHtml(analysis.fix)}</p></div>` : ''}
-    <details class="acc" open><summary>Request</summary><div class="acc-body"><pre>${escapeHtml(req.requestBody || '(empty)')}</pre></div></details>
-    <details class="acc" open><summary>Headers</summary><div class="acc-body"><pre>${escapeHtml(formatHeaders(req.responseHeaders))}</pre></div></details>
-    <details class="acc" open><summary>Response</summary><div class="acc-body"><pre>${escapeHtml(req.responseBody || '(empty)')}</pre></div></details>
-    <details class="acc" open><summary>Timing</summary><div class="acc-body"><pre>Started: ${formatClock(req.startedAt)}
-Duration: ${req.duration != null ? req.duration + 'ms' : '—'}
-Payload: ${req.size != null ? req.size + ' bytes' : '—'}</pre></div></details>
-  `;
+  renderIssues();
 }
 
 function formatHeaders(headers) {
@@ -956,12 +1653,13 @@ function installHttpInterceptor() {
   const originalFetch = window.fetch.bind(window);
   window.fetch = async function(input, init = {}) {
     const id = `r${Date.now()}_${Math.random().toString(16).slice(2, 7)}`;
-    const method = (init.method || 'GET').toUpperCase();
+    const method = String(init.method || (input && input.method) || 'GET').toUpperCase();
     const url = typeof input === 'string' ? input : (input && input.url) || String(input);
     const startedAt = Date.now();
     const t0 = performance.now();
     const entry = {
       id, method, url, startedAt, duration: null, status: null, size: null,
+      component: selectedComponentKey,
       requestBody: typeof init.body === 'string' ? init.body.slice(0, 4000) : init.body ? '[non-text body]' : '',
       responseHeaders: {}, responseBody: '', error: null
     };
@@ -980,22 +1678,15 @@ function installHttpInterceptor() {
       response.headers.forEach((v, k) => { headers[k] = v; });
       entry.responseHeaders = headers;
       if (response.status >= 400) {
-        logConsole(`${method} ${maskUrl(url)} → ${response.status}`, 'err', 'http');
-        const analysis = analyzeRequest(entry);
-        if (analysis) logConsole(`${analysis.problem} Fix: ${analysis.fix}`, 'warn', 'analysis');
+        addConsoleEntry('error', `${method} ${maskUrl(url)} → ${response.status}`, 'network');
       }
-      pushTiming(`${method} ${maskUrl(url)}`, entry.duration);
       renderHttp();
-      if (selectedRequestId === id) renderHttpDetail(entry);
       return response;
     } catch (err) {
       entry.error = err.message || String(err);
       entry.duration = Math.round(performance.now() - t0);
-      logConsole(`${method} ${maskUrl(url)} → network error`, 'err', 'http');
-      const analysis = analyzeRequest(entry);
-      if (analysis) logConsole(`${analysis.problem} Fix: ${analysis.fix}`, 'warn', 'analysis');
+      addConsoleEntry('error', `${method} ${maskUrl(url)} → network error`, 'network');
       renderHttp();
-      if (selectedRequestId === id) renderHttpDetail(entry);
       throw err;
     }
   };
@@ -1085,6 +1776,8 @@ function waitForCustomElement(tagName, timeoutMs = 8000) {
 
 const ITEM_DOC_ICON = `<span class="item-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H8a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9.5 15 1.5-2-1.5-2"/><path d="m14.5 11-1.5 2 1.5 2"/></svg></span>`;
 const ITEM_ARROW = `<span class="item-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>`;
+const collapsedGroupIds = new Set();
+let lastExpandedDevtoolsHeight = 220;
 
 function renderTreeItem(item) {
   const active = item.key === selectedComponentKey ? ' active' : '';
@@ -1098,7 +1791,8 @@ function renderComponentTree(filter = '') {
     const items = group.items.filter(i => !q || i.label.toLowerCase().includes(q) || i.key.toLowerCase().includes(q));
     if (!items.length) return '';
     visibleCount += items.length;
-    return `<details class="tree-group" open>
+    const openAttr = collapsedGroupIds.has(group.id) ? '' : ' open';
+    return `<details class="tree-group" data-group-id="${group.id}"${openAttr}>
       <summary>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
         <span class="group-label">${escapeHtml(group.label.toUpperCase())}</span>
@@ -1113,6 +1807,32 @@ function renderComponentTree(filter = '') {
   $('componentTree').innerHTML = html || '<div class="empty">No matches.</div>';
 }
 
+function setExplorerCollapsed(collapsed) {
+  $('workspace')?.classList.toggle('explorer-collapsed', !!collapsed);
+  const btn = $('sideLayoutBtn');
+  if (btn) {
+    btn.title = collapsed ? 'Show components' : 'Hide components';
+    btn.setAttribute('aria-pressed', String(!!collapsed));
+  }
+  const expandBtn = $('explorerExpandBtn');
+  if (expandBtn) {
+    expandBtn.setAttribute('aria-hidden', collapsed ? 'false' : 'true');
+    expandBtn.tabIndex = collapsed ? 0 : -1;
+  }
+}
+
+function setDevtoolsHeight(px, { persist = true } = {}) {
+  const minH = 42;
+  const maxH = Math.max(160, Math.floor(window.innerHeight * 0.7));
+  const next = Math.min(maxH, Math.max(minH, Math.round(px)));
+  document.documentElement.style.setProperty('--devtools-h', `${next}px`);
+  const collapsed = next <= 48;
+  if (!collapsed) lastExpandedDevtoolsHeight = next;
+  $('main')?.classList.toggle('devtools-collapsed', collapsed);
+  if ($('toggleDevtoolsBtn')) $('toggleDevtoolsBtn').textContent = collapsed ? 'Expand' : 'Collapse';
+  if (persist) savePreferences();
+}
+
 function updatePreviewChrome(extra) {
   const label = findComponentLabel(selectedComponentKey);
   const cfg = getComponentConfig(selectedComponentKey);
@@ -1120,6 +1840,8 @@ function updatePreviewChrome(extra) {
   if ($('previewMeta')) $('previewMeta').textContent = extra || `${cfg.tagName} · not loaded`;
   if ($('statusComponent')) $('statusComponent').textContent = label;
   updateBreadcrumb();
+  // The Issues tab's status-code reference follows the selected component.
+  if (issueReferenceFor !== selectedComponentKey) renderReferenceDrawer();
 }
 
 async function loadComponent({ fromComponentSwitch = false } = {}) {
@@ -1156,11 +1878,9 @@ async function loadComponent({ fromComponentSwitch = false } = {}) {
 
   if (fromComponentSwitch) {
     logConsole(`Component switched to ${label}. Countdown preserved.`, 'ok', 'session');
-    pushEvent(`Component switched → ${label}`);
   }
 
   ensureSession(appKey, userToken, environment, getTokenLifeMinutes());
-  pushLifecycle(`load:start:${cfg.tagName}`);
   setStatusMessage(`Loading ${label}…`);
 
   try {
@@ -1179,6 +1899,11 @@ async function loadComponent({ fromComponentSwitch = false } = {}) {
 
     const el = document.createElement(cfg.tagName);
     currentComponentEl = el;
+    // Only layout chrome on the host — do not force colors (fights component theme / alerts UI).
+    el.style.colorScheme = 'only light';
+    el.style.display = 'block';
+    el.style.width = '100%';
+    el.style.minHeight = `${minHeight}px`;
     const attrs = Object.assign({}, cfg.attrs, extraAttrs);
     el.setAttribute('appKey', appKey); el.setAttribute('appkey', appKey);
     el.setAttribute('userToken', userToken); el.setAttribute('usertoken', userToken);
@@ -1186,9 +1911,10 @@ async function loadComponent({ fromComponentSwitch = false } = {}) {
     el.setAttribute('sandbox', sandbox);
     Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
 
+    const attrSummary = Object.entries(attrs).map(([k, v]) => `${k}=${v}`).join(' · ');
     const note = document.createElement('div');
     note.className = 'render-note';
-    note.textContent = `<${cfg.tagName}> · ${ENVIRONMENTS[environment].label} · ${apiUrl}`;
+    note.textContent = `<${cfg.tagName}> · ${ENVIRONMENTS[environment].label} · ${apiUrl}${attrSummary ? ` · ${attrSummary}` : ''}`;
     container.appendChild(note);
     container.appendChild(el);
 
@@ -1198,8 +1924,6 @@ async function loadComponent({ fromComponentSwitch = false } = {}) {
       updateHealthUi();
     });
 
-    pushTiming(`load ${cfg.tagName}`, Math.round(performance.now() - t0));
-    pushLifecycle(`load:success:${cfg.tagName}`);
     lastLoadResult = {
       ok: true,
       at: new Date().toISOString(),
@@ -1211,7 +1935,6 @@ async function loadComponent({ fromComponentSwitch = false } = {}) {
     updatePreviewChrome(`${cfg.tagName} · ${ENVIRONMENTS[environment].label}`);
     setStatusMessage(`Loaded ${label}`);
   } catch (err) {
-    console.error(err);
     health.rendered = 'err';
     if (/script/i.test(err.message || '')) {
       if (/array-web-component/i.test(err.message || '')) health.base = 'err';
@@ -1219,7 +1942,6 @@ async function loadComponent({ fromComponentSwitch = false } = {}) {
     }
     updateHealthUi();
     logConsole(err.message || String(err), 'err', 'error');
-    pushLifecycle(`load:error:${cfg.tagName}`);
     lastLoadResult = {
       ok: false,
       at: new Date().toISOString(),
@@ -1257,7 +1979,8 @@ function buildDiagnostics() {
     lines.push('', 'Latest Failure Response Body:', (latestFail.responseBody || '(empty)').slice(0, 1500));
   }
   if (analysis) {
-    lines.push('', `Likely Cause: ${analysis.problem}`, `Confidence: ${analysis.confidence}`, `Suggested Fix: ${analysis.fix}`);
+    lines.push('', `Likely Cause (${analysis.code}): ${analysis.text}`);
+    analysis.notes.forEach(note => lines.push(`  - ${note}`));
   }
   lines.push('', 'Health:',
     `Base Script=${health.base}`, `Component Script=${health.component}`, `Custom Element=${health.defined}`,
@@ -1274,7 +1997,10 @@ function savePreferences() {
     componentHeight: $('componentHeight').value,
     scriptOverride: $('scriptOverride').value,
     extraAttrs: $('extraAttrs').value,
-    devtoolsCollapsed: $('main').classList.contains('devtools-collapsed')
+    devtoolsCollapsed: $('main').classList.contains('devtools-collapsed'),
+    devtoolsHeight: lastExpandedDevtoolsHeight,
+    explorerCollapsed: $('workspace')?.classList.contains('explorer-collapsed') || false,
+    collapsedGroups: Array.from(collapsedGroupIds)
   }));
 }
 
@@ -1290,10 +2016,14 @@ function loadPreferences() {
     if (prefs.componentHeight) $('componentHeight').value = prefs.componentHeight;
     if (prefs.scriptOverride) $('scriptOverride').value = prefs.scriptOverride;
     if (prefs.extraAttrs) $('extraAttrs').value = prefs.extraAttrs;
-    if (prefs.devtoolsCollapsed) {
-      $('main').classList.add('devtools-collapsed');
-      $('toggleDevtoolsBtn').textContent = 'Expand';
+    if (Array.isArray(prefs.collapsedGroups)) {
+      collapsedGroupIds.clear();
+      prefs.collapsedGroups.forEach(id => collapsedGroupIds.add(id));
     }
+    if (prefs.devtoolsHeight && prefs.devtoolsHeight > 48) lastExpandedDevtoolsHeight = prefs.devtoolsHeight;
+    if (prefs.devtoolsCollapsed) setDevtoolsHeight(42, { persist: false });
+    else if (prefs.devtoolsHeight) setDevtoolsHeight(prefs.devtoolsHeight, { persist: false });
+    setExplorerCollapsed(!!prefs.explorerCollapsed);
     // Drop legacy remembered app keys / client profiles if present
     localStorage.removeItem('acs.clientProfiles.v1');
     updatePreviewChrome();
@@ -1305,15 +2035,34 @@ function setActivity(name) {
   if (name === 'sidebar' || name === 'http') name = 'components';
   document.querySelectorAll('.activity button[data-activity]').forEach(btn => btn.classList.toggle('active', btn.dataset.activity === name));
   const deleting = name === 'delete';
+  const testing = name === 'test-user';
   $('appRoot').classList.toggle('mode-delete', deleting);
+  $('appRoot').classList.toggle('mode-test-user', testing);
+  if (!deleting && !testing && $('workspace')?.classList.contains('explorer-collapsed')) {
+    setExplorerCollapsed(false);
+    savePreferences();
+  }
   closeSessionDrawer();
   updateBreadcrumb();
   if (deleting) initDeleteToolOnce();
+  if (testing) initTestUserToolOnce();
 }
 
 function setDevtoolsTab(name) {
-  document.querySelectorAll('.devtools-tabs .tab').forEach(tab => tab.classList.toggle('active', tab.dataset.tab === name));
+  document.querySelectorAll('.devtools-tabs .tab').forEach(tab => {
+    const active = tab.dataset.tab === name;
+    tab.classList.toggle('active', active);
+    tab.setAttribute('aria-selected', String(active));
+  });
   document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.dataset.tabPanel === name));
+  if (name === 'console') {
+    const pane = $('consolePane');
+    if (pane) pane.scrollTop = pane.scrollHeight;
+  }
+  renderReferenceDrawer();
+}
+function activeDevtoolsTab() {
+  return document.querySelector('.devtools-tabs .tab.active')?.dataset.tab || 'issues';
 }
 
 document.querySelectorAll('.activity button[data-activity]').forEach(btn => {
@@ -1322,6 +2071,15 @@ document.querySelectorAll('.activity button[data-activity]').forEach(btn => {
 document.querySelectorAll('.devtools-tabs .tab').forEach(tab => {
   tab.addEventListener('click', () => setDevtoolsTab(tab.dataset.tab));
 });
+$('componentTree').addEventListener('toggle', e => {
+  const details = e.target.closest('details.tree-group[data-group-id]');
+  if (!details || e.target !== details) return;
+  const id = details.dataset.groupId;
+  if (!id) return;
+  if (details.open) collapsedGroupIds.delete(id);
+  else collapsedGroupIds.add(id);
+  savePreferences();
+}, true);
 $('componentTree').addEventListener('click', e => {
   const btn = e.target.closest('[data-key]');
   if (!btn) return;
@@ -1382,30 +2140,74 @@ document.addEventListener('click', e => {
   if (e.target.closest('#issuesOpenSessionBtn')) openSessionDrawer();
 });
 $('toggleDevtoolsBtn').addEventListener('click', () => {
-  const collapsed = $('main').classList.toggle('devtools-collapsed');
-  $('toggleDevtoolsBtn').textContent = collapsed ? 'Expand' : 'Collapse';
+  const currentlyCollapsed = $('main').classList.contains('devtools-collapsed');
+  setDevtoolsHeight(currentlyCollapsed ? lastExpandedDevtoolsHeight : 42);
+});
+function toggleExplorerCollapsed() {
+  setExplorerCollapsed(!$('workspace')?.classList.contains('explorer-collapsed'));
+  savePreferences();
+}
+$('sideLayoutBtn')?.addEventListener('click', toggleExplorerCollapsed);
+$('explorerExpandBtn')?.addEventListener('click', () => {
+  setExplorerCollapsed(false);
   savePreferences();
 });
-$('clearHttpBtn').addEventListener('click', () => {
-  httpRequests = [];
-  selectedRequestId = null;
-  $('httpDetail').innerHTML = '<div class="empty">Select a request.</div>';
-  renderSmartAnalysis(null);
-  renderHttp();
+
+(function wireDevtoolsResize() {
+  const handle = $('devtoolsResizer');
+  if (!handle) return;
+  let dragging = false;
+  let startY = 0;
+  let startH = 0;
+  const onMove = (e) => {
+    if (!dragging) return;
+    const dy = startY - e.clientY;
+    setDevtoolsHeight(startH + dy, { persist: false });
+  };
+  const onUp = () => {
+    if (!dragging) return;
+    dragging = false;
+    handle.classList.remove('is-dragging');
+    document.body.classList.remove('is-resizing-devtools');
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    savePreferences();
+  };
+  handle.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    dragging = true;
+    startY = e.clientY;
+    const raw = getComputedStyle(document.documentElement).getPropertyValue('--devtools-h').trim();
+    startH = parseInt(raw, 10) || ($('main').classList.contains('devtools-collapsed') ? 42 : 220);
+    if ($('main').classList.contains('devtools-collapsed')) {
+      $('main').classList.remove('devtools-collapsed');
+      startH = 42;
+    }
+    handle.classList.add('is-dragging');
+    document.body.classList.add('is-resizing-devtools');
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+  });
+  handle.addEventListener('dblclick', () => {
+    const collapsed = $('main').classList.contains('devtools-collapsed');
+    if (collapsed) setDevtoolsHeight(220);
+    else setDevtoolsHeight(42);
+  });
+})();
+$('clearLogsBtn').addEventListener('click', () => {
+  if (activeDevtoolsTab() === 'console') {
+    consoleEntries = [];
+    renderConsole();
+  } else {
+    httpRequests = [];
+    openIssueKeys.clear();
+    renderHttp();
+  }
 });
 $('clearCacheBtn').addEventListener('click', () => clearCache());
 $('clearCacheBtn2').addEventListener('click', () => clearCache());
 $('resetLocalDataBtn').addEventListener('click', () => resetAllLocalData());
-document.addEventListener('click', e => {
-  const row = e.target.closest('.req-row[data-id]');
-  if (!row) return;
-  const req = httpRequests.find(r => r.id === row.dataset.id);
-  if (!req) return;
-  renderHttpDetail(req);
-  renderHttp();
-  setDevtoolsTab('http');
-});
-
 /* ── Bulk delete users (ArrayDeleteUserTool) ─────────────────────────────── */
 const DONE_OUTCOMES = new Set(['DELETED', 'NOT_FOUND', 'AUTH_FAIL', 'BAD_REQUEST']);
 const deleteState = {
@@ -1553,6 +2355,22 @@ function clearDeleteCsv() {
   $('deleteUserIdColumn').innerHTML = '<option value="">— Load a CSV first —</option>';
   $('deleteUserIdColumn').disabled = true;
   $('deleteRevealResultsBtn').disabled = true;
+}
+
+function clearDeleteFields() {
+  if (deleteState.running) {
+    deleteLog('Stop the current run before clearing fields.', 'warn');
+    return;
+  }
+  if ($('deleteClientToken')) $('deleteClientToken').value = '';
+  if ($('deleteMaxWorkers')) $('deleteMaxWorkers').value = '50';
+  if ($('deleteMinGap')) $('deleteMinGap').value = '0.1';
+  clearDeleteCsv();
+  setDeleteEnvironment('sandbox');
+  setDeleteMode(false);
+  setDeleteStats({ queued: 0, done: 0, deleted: 0, errors: 0, total: 0 });
+  resetDeleteLog();
+  deleteLog('Cleared form fields.', 'info');
 }
 
 async function loadDeleteCsv(filePath) {
@@ -1839,6 +2657,11 @@ function initDeleteToolOnce() {
     clearDeleteCsv();
     deleteLog('Cleared CSV selection.', 'info');
   });
+  $('deleteClearFieldsBtn')?.addEventListener('click', () => clearDeleteFields());
+  $('deleteClearCacheBtn')?.addEventListener('click', async () => {
+    await clearCache();
+    deleteLog('Runtime / HTTP cache cleared.', 'ok');
+  });
   $('deletePickOutputBtn').addEventListener('click', async () => {
     try {
       const dir = await deleteApi().pickOutputDir(deleteState.outputDir || dirnameFromPath(deleteState.csvPath) || null);
@@ -1865,16 +2688,211 @@ function initDeleteToolOnce() {
   resetDeleteLog();
 }
 
+/* ── Test user (sandbox create + verify) ─────────────────────────────────── */
+let testUserToolReady = false;
+let testUserIdentities = [];
+let testUserLastToken = '';
+let testUserRunning = false;
+let testUserLogUnsub = null;
+
+function testUserApi() {
+  return window.acsNative?.testUser || null;
+}
+
+function resetTestUserLog(message) {
+  const el = $('testUserLog');
+  if (!el) return;
+  el.classList.remove('has-content');
+  el.innerHTML = `<span class="info">${message || 'Pick an identity, paste server token, then Create & verify.'}</span>`;
+}
+
+function appendTestUserLog(entry) {
+  const el = $('testUserLog');
+  if (!el) return;
+  if (!el.classList.contains('has-content')) {
+    el.classList.add('has-content');
+    el.innerHTML = '';
+  }
+  const line = document.createElement('div');
+  line.className = entry.level || 'info';
+  const stamp = entry.at ? new Date(entry.at).toLocaleTimeString() : new Date().toLocaleTimeString();
+  line.textContent = `[${stamp}] ${entry.message || ''}`;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function selectedTestProviders() {
+  return Array.from(document.querySelectorAll('#testUserProviders input[type="checkbox"]:checked:not(:disabled)'))
+    .map(el => el.value);
+}
+
+function syncTestUserProviders() {
+  const id = $('testUserIdentity')?.value;
+  const identity = testUserIdentities.find(i => i.id === id);
+  const allowed = new Set(identity?.providers || []);
+  document.querySelectorAll('#testUserProviders input[type="checkbox"]').forEach(input => {
+    const ok = allowed.has(input.value);
+    input.disabled = !ok;
+    input.parentElement?.classList.toggle('is-disabled', !ok);
+    input.checked = ok;
+  });
+  if ($('testUserIdentityMeta')) {
+    $('testUserIdentityMeta').textContent = identity
+      ? `${identity.notes || ''} · bureaus: ${(identity.providers || []).join(', ')}`
+      : '—';
+  }
+}
+
+function syncTestUserAppKeyFromSession() {
+  const sessionKey = $('appKey')?.value?.trim() || '';
+  const field = $('testUserAppKey');
+  if (!field) return;
+  if (!field.dataset.touched || !field.value.trim()) {
+    field.value = sessionKey;
+    field.dataset.touched = '';
+  }
+}
+
+function clearTestUserFields() {
+  if (testUserRunning) {
+    appendTestUserLog({ level: 'warn', message: 'Wait for the current run to finish before clearing fields.' });
+    return;
+  }
+  if ($('testUserServerToken')) $('testUserServerToken').value = '';
+  if ($('testUserAppKey')) {
+    $('testUserAppKey').dataset.touched = '';
+    $('testUserAppKey').value = '';
+    syncTestUserAppKeyFromSession();
+  }
+  if ($('testUserIdentity') && testUserIdentities.length) {
+    $('testUserIdentity').value = testUserIdentities[0].id;
+    syncTestUserProviders();
+  }
+  testUserLastToken = '';
+  if ($('testUserIdOut')) $('testUserIdOut').textContent = '—';
+  if ($('testUserTokenOut')) $('testUserTokenOut').textContent = '—';
+  if ($('testUserApplyTokenBtn')) $('testUserApplyTokenBtn').disabled = true;
+  if ($('testUserCopyTokenBtn')) $('testUserCopyTokenBtn').disabled = true;
+  resetTestUserLog('Fields cleared. Pick an identity, paste server token, then Create & verify.');
+}
+
+async function initTestUserToolOnce() {
+  if (testUserToolReady) {
+    syncTestUserAppKeyFromSession();
+    return;
+  }
+  if (!testUserApi()) {
+    resetTestUserLog('Native test-user bridge unavailable in this shell.');
+    return;
+  }
+  testUserToolReady = true;
+  try {
+    testUserIdentities = await testUserApi().identities();
+  } catch (err) {
+    resetTestUserLog(err.message || String(err));
+    return;
+  }
+  const select = $('testUserIdentity');
+  if (select) {
+    select.innerHTML = testUserIdentities.map(i =>
+      `<option value="${escapeHtml(i.id)}">${escapeHtml(i.name)}</option>`
+    ).join('');
+  }
+  syncTestUserProviders();
+  syncTestUserAppKeyFromSession();
+  resetTestUserLog();
+
+  $('testUserIdentity')?.addEventListener('change', syncTestUserProviders);
+  $('testUserAppKey')?.addEventListener('input', () => {
+    $('testUserAppKey').dataset.touched = '1';
+  });
+  $('appKey')?.addEventListener('input', () => {
+    if (!$('testUserAppKey')?.dataset.touched) syncTestUserAppKeyFromSession();
+  });
+
+  if (!testUserLogUnsub) {
+    testUserLogUnsub = testUserApi().onLog?.(appendTestUserLog) || null;
+  }
+
+  $('testUserRunBtn')?.addEventListener('click', async () => {
+    if (testUserRunning) return;
+    const appKey = $('testUserAppKey')?.value.trim();
+    const serverToken = $('testUserServerToken')?.value.trim();
+    const identityId = $('testUserIdentity')?.value;
+    const providers = selectedTestProviders();
+    if (!appKey) { appendTestUserLog({ level: 'err', message: 'App key is required.' }); return; }
+    if (!serverToken) { appendTestUserLog({ level: 'err', message: 'Server token is required for verification.' }); return; }
+    if (!identityId) { appendTestUserLog({ level: 'err', message: 'Pick a sandbox identity.' }); return; }
+    if (!providers.length) { appendTestUserLog({ level: 'err', message: 'Select at least one bureau.' }); return; }
+
+    testUserRunning = true;
+    testUserLastToken = '';
+    $('testUserRunBtn').disabled = true;
+    $('testUserApplyTokenBtn').disabled = true;
+    $('testUserCopyTokenBtn').disabled = true;
+    $('testUserIdOut').textContent = '—';
+    $('testUserTokenOut').textContent = '—';
+    resetTestUserLog('Starting…');
+    try {
+      const result = await testUserApi().createVerify({ appKey, serverToken, identityId, providers });
+      if (result?.ok) {
+        $('testUserIdOut').textContent = result.userId || '—';
+        $('testUserTokenOut').textContent = result.userToken || '—';
+        testUserLastToken = result.userToken || '';
+        $('testUserApplyTokenBtn').disabled = !testUserLastToken;
+        $('testUserCopyTokenBtn').disabled = !testUserLastToken;
+        setStatusMessage('Test user verified — token ready');
+      } else {
+        appendTestUserLog({ level: 'err', message: result?.error || 'Create & verify failed.' });
+      }
+    } catch (err) {
+      appendTestUserLog({ level: 'err', message: err.message || String(err) });
+    } finally {
+      testUserRunning = false;
+      $('testUserRunBtn').disabled = false;
+    }
+  });
+
+  $('testUserApplyTokenBtn')?.addEventListener('click', () => {
+    if (!testUserLastToken) return;
+    if ($('userToken')) $('userToken').value = testUserLastToken;
+    if ($('environment')) {
+      $('environment').value = 'sandbox';
+      syncEnvDefaults();
+    }
+    setStatusMessage('User token pasted into Session setup (not loaded)');
+    appendTestUserLog({ level: 'ok', message: 'Token pasted into Session setup. Open session and Create session when ready.' });
+  });
+
+  $('testUserCopyTokenBtn')?.addEventListener('click', async () => {
+    if (!testUserLastToken) return;
+    try {
+      await navigator.clipboard.writeText(testUserLastToken);
+      appendTestUserLog({ level: 'ok', message: 'User token copied to clipboard.' });
+    } catch (_) {
+      appendTestUserLog({ level: 'warn', message: 'Clipboard unavailable — use Paste into session instead.' });
+    }
+  });
+
+  $('testUserClearFieldsBtn')?.addEventListener('click', () => clearTestUserFields());
+  $('testUserClearCacheBtn')?.addEventListener('click', () => {
+    appendTestUserLog({ level: 'info', message: 'Clearing embed cache and reloading…' });
+    clearCache();
+  });
+}
+
+installConsoleCapture();
 applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 syncEnvDefaults();
 loadPreferences();
+const restoredAfterClear = restoreFormAfterReload();
 renderComponentTree();
 updateSessionUi();
 updateHealthUi();
 renderConsole();
 renderHttp();
 updateBreadcrumb();
-setStatusMessage('Ready');
+if (!restoredAfterClear) setStatusMessage('Ready');
   
 </script>
 </body>

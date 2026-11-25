@@ -11,12 +11,23 @@ npm start
 
 ## Modes
 
-- **Library** — component workspace with preview canvas and Issues / Console / Network diagnostics
+- **Library** — component workspace with preview canvas and Issues (API status codes with a short explanation, from `api-issues.js`) and Console diagnostics
 - **Delete** — bulk delete users from a CSV via `DELETE /api/user/v4?permanent=true`
 
 ## Session setup
 
 Open **Session setup** from the components panel (or the header session pill), choose Sandbox or Production, paste `appKey` + `userToken`, then **Create session**. Credentials are not saved between sessions.
+
+## Logs panel
+
+- **Issues** — failed or unusual API responses (4xx/5xx, network errors, `204`/`304`, credit bureau error headers) with the status code, the endpoint, and a short explanation of what likely went wrong. Repeats are grouped. The **Status codes** button (top right of the panel, or **All status codes** on any issue) slides out a reference drawer listing every documented code for the APIs the selected component calls (`COMPONENT_API_FAMILIES` in `index.html`). Endpoints start collapsed (name plus status code chips); click one to read the explanations. The search box and the status chips (`404`, `5xx`, …) filter row by row; `Esc` clears the filters, then closes the drawer.
+- **Console** — what a browser console shows: `console.*` output from Studio and the embedded component, uncaught errors, and unhandled promise rejections. Tokens are masked.
+
+The explanations live in `api-issues.js`, generated from the Array OpenAPI specs, Postman collections and docs. To refresh it after the specs change:
+
+```bash
+python3 tools/build-api-issues.py ~/Downloads   # folder with the *-oai.json / *.postman_collection.json files
+```
 
 ## Bulk delete
 

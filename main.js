@@ -1,6 +1,7 @@
 const { app, BrowserWindow, shell, ipcMain, session } = require('electron');
 const path = require('path');
 const { registerDeleteToolIpc } = require('./delete-tool');
+const { registerTestUserIpc } = require('./test-user-tool');
 
 let mainWindow = null;
 
@@ -27,6 +28,7 @@ ipcMain.handle('acs:clear-storage-data', async (_event, options = {}) => {
 });
 
 registerDeleteToolIpc(ipcMain, () => mainWindow);
+registerTestUserIpc(ipcMain);
 
 function createWindow() {
   mainWindow = new BrowserWindow({
