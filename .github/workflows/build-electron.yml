@@ -10,8 +10,35 @@ permissions:
   contents: read
 
 jobs:
+  electron-support:
+    name: Check Electron is supported
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Electron supports only the latest three stable majors. Fail the build
+      # if the locked version has fallen out of that window.
+      - name: Fail if locked Electron major is end-of-life
+        run: |
+          locked=$(node -p "require('./package-lock.json').packages['node_modules/electron'].version.split('.')[0]")
+          latest=$(npm view electron@latest version | cut -d. -f1)
+          oldest=$((latest - 2))
+          echo "Locked Electron major: $locked; supported majors: $oldest-$latest"
+          if [ "$locked" -lt "$oldest" ]; then
+            echo "::error::Electron $locked is end-of-life (supported: $oldest-$latest). Upgrade electron before releasing."
+            exit 1
+          fi
+
   build-mac:
     name: Build macOS
+    needs: electron-support
     runs-on: macos-latest
 
     steps:
@@ -47,6 +74,7 @@ jobs:
 
   build-windows:
     name: Build Windows
+    needs: electron-support
     runs-on: windows-latest
 
     steps:

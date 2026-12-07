@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Keep Electron (bundled Chromium/Node) and electron-builder current so
+  # security releases are picked up.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
